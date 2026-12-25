@@ -795,6 +795,37 @@ body.panel-acik { overflow: hidden; }
 .istem-kutu summary { cursor: pointer; color: var(--resmi); font-weight: 600; }
 .istem-metin, #m-cevap-metin { width: 100%; font: inherit; font-size: .88rem; padding: 10px; border-radius: 8px; border: 1px solid var(--cizgi); background: var(--yuzey); color: var(--metin); margin-top: 8px; box-sizing: border-box; }
 
+/* Gemini API değerlendirme (Yazılı Pratik) */
+.gemini-cubuk { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin-top: 12px; }
+.gemini-ayar-btn { font-size: .88rem; }
+.gemini-ayar-btn.bagli { border-color: var(--dogru); color: var(--dogru); }
+.gemini-ayar { margin-top: 12px; padding: 14px 16px; border: 1px solid var(--cizgi); border-radius: 10px; background: var(--zemin); }
+.gemini-ayar h4 { font-family: var(--baslik-font); margin: 0 0 8px; font-size: 1rem; }
+.gemini-ayar-satir { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.gemini-ayar-satir input { flex: 1 1 240px; font: inherit; font-size: .92rem; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--cizgi); background: var(--yuzey); color: var(--metin); }
+.gemini-ayar-mesaj { margin: 0 0 8px; font-size: .9rem; font-weight: 600; color: var(--dogru); }
+.gemini-ayar-mesaj.hata { color: var(--yanlis); }
+.gemini-sonuc { margin-top: 14px; padding: 16px 18px; border: 1px solid var(--cizgi); border-left: 4px solid var(--resmi); border-radius: 12px; background: var(--yuzey); }
+.gemini-sonuc-ust { display: flex; flex-wrap: wrap; gap: 8px 12px; justify-content: space-between; align-items: center; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--cizgi); }
+.gemini-sonuc-ust h3 { margin: 0; font-size: 1.08rem; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.gemini-model-etiket { font-family: var(--govde-font); font-size: .74rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--resmi-acik); color: var(--resmi); }
+.gemini-sonuc-arac { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.gemini-durum { margin: 0 0 10px; font-size: .92rem; color: var(--resmi); font-weight: 600; }
+.gemini-hata { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--vurgu-acik); color: var(--yanlis); font-weight: 600; font-size: .93rem; }
+.gemini-metin { font-size: .96rem; line-height: 1.65; }
+.gemini-metin h2, .gemini-metin h3, .gemini-metin h4 { font-family: var(--baslik-font); margin: 1.1em 0 .4em; color: var(--metin); }
+.gemini-metin h2:first-child, .gemini-metin h3:first-child, .gemini-metin h4:first-child { margin-top: 0; }
+.gemini-metin h2 { font-size: 1.15rem; }
+.gemini-metin h3 { font-size: 1.05rem; }
+.gemini-metin h4 { font-size: .98rem; }
+.gemini-metin p { margin: 0 0 .75em; }
+.gemini-metin ul, .gemini-metin ol { margin: 0 0 .85em; padding-left: 22px; }
+.gemini-metin li { margin-bottom: .35em; }
+.gemini-metin blockquote { margin: .6em 0 .85em; padding: 6px 12px; border-left: 3px solid var(--cizgi); color: var(--soluk); background: var(--zemin); border-radius: 0 8px 8px 0; }
+.gemini-metin code { font-size: .88em; padding: 1px 5px; border-radius: 4px; background: var(--zemin); border: 1px solid var(--cizgi); }
+.gemini-metin hr { border: 0; border-top: 1px solid var(--cizgi); margin: 1em 0; }
+.gemini-sonuc .kunye { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--cizgi); }
+
 /* ---------- TEMEL KONULAR ---------- */
 .temel-liste { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); align-items: start; }
 .temel-kart { margin: 0; }

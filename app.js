@@ -233,7 +233,7 @@ document.getElementById("politikalar").addEventListener("click", e => {
   if (ac) { dosyaAc(ac.dataset.dosya); return; }
   if (e.target.closest("[data-geri]")) { acikDosya = null; politikaCiz(); window.scrollTo({ top: 0, behavior: "instant" }); return; }
   const yaz = e.target.closest("[data-yaz]");
-  if (yaz) { e.preventDefault(); yazili.mod = "kompozisyon"; const i = KOMPOZISYON.findIndex(k => k.konu === yaz.dataset.yaz); if (i >= 0) yazili.komp = i; location.hash = "yazili"; yaziliCiz(); }
+  if (yaz) { e.preventDefault(); geminiDurdur(); yazili.geminiHata = ""; yazili.mod = "kompozisyon"; const i = KOMPOZISYON.findIndex(k => k.konu === yaz.dataset.yaz); if (i >= 0) yazili.komp = i; yazili.ozel = null; location.hash = "yazili"; yaziliCiz(); }
 });
 
 document.getElementById("politika-filtre").addEventListener("click", e => {
@@ -1331,9 +1331,218 @@ async function istemGoster(kutuId, istem) {
 }
 const istemDugme = id => `<div class="istem-satir"><button class="dugme ikincil" id="${id}">✦ ${a("istemDugme")}</button><span class="pol-bolge">${a("istemAcik")}</span></div>`;
 
+// ---------- GEMINI API DEĞERLENDİRME (YAZILI PRATİK, BYOK) ----------
+// Kullanıcı kendi Google AI Studio anahtarını bu tarayıcıda (localStorage) saklar.
+// İstek doğrudan Gemini Interactions API (v1) uç noktasına gider; store: false ile sunucuda tutulmaz.
+const GEMINI_MODEL = "gemini-4-neon";
+const GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1/interactions";
+const GEMINI_ANAHTAR_DEPO = "tdp-gemini-anahtar";
+
+function geminiAnahtarOku() { try { return (localStorage.getItem(GEMINI_ANAHTAR_DEPO) || "").trim(); } catch (e) { return ""; } }
+function geminiAnahtarYaz(v) { try { localStorage.setItem(GEMINI_ANAHTAR_DEPO, v.trim()); } catch (e) { /* yoksay */ } }
+function geminiAnahtarSil() { try { localStorage.removeItem(GEMINI_ANAHTAR_DEPO); } catch (e) { /* yoksay */ } }
+const geminiSonucAnahtar = () => "tdp-gemini-sonuc-" + taslakAnahtar();
+function geminiSonucOku() { try { return localStorage.getItem(geminiSonucAnahtar()) || ""; } catch (e) { return ""; } }
+function geminiSonucYaz(v) { try { localStorage.setItem(geminiSonucAnahtar(), v); } catch (e) { /* yoksay */ } }
+function geminiSonucSil() { try { localStorage.removeItem(geminiSonucAnahtar()); } catch (e) { /* yoksay */ } }
+
+// Modelin döndürdüğü Markdown metnini güvenli (XSS korumalı) HTML'ye çevirir
+function markdownGuvenliHtml(metin) {
+  const satirIci = s => s
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+  const satirlar = guvenli(String(metin || "")).replace(/\r\n/g, "\n").split("\n");
+  const cikti = [];
+  let liste = null; // "ul" | "ol" | null
+  let para = [];
+  const paraKapat = () => { if (para.length) { cikti.push(`<p>${para.join("<br>")}</p>`); para = []; } };
+  const listeKapat = () => { if (liste) { cikti.push(`</${liste}>`); liste = null; } };
+  for (const ham of satirlar) {
+    const s = ham.trim();
+    if (!s) { paraKapat(); listeKapat(); continue; }
+    if (/^(-{3,}|\*{3,})$/.test(s)) { paraKapat(); listeKapat(); cikti.push("<hr>"); continue; }
+    const baslik = s.match(/^(#{1,4})\s+(.+)$/);
+    if (baslik) {
+      paraKapat(); listeKapat();
+      const duzey = Math.min(4, Math.max(2, baslik[1].length));
+      cikti.push(`<h${duzey}>${satirIci(baslik[2])}</h${duzey}>`);
+      continue;
+    }
+    const alinti = s.match(/^&gt;\s?(.*)$/);
+    if (alinti) { paraKapat(); listeKapat(); cikti.push(`<blockquote>${satirIci(alinti[1])}</blockquote>`); continue; }
+    const maddeSatir = s.match(/^[-*•]\s+(.+)$/);
+    if (maddeSatir) {
+      paraKapat();
+      if (liste !== "ul") { listeKapat(); cikti.push("<ul>"); liste = "ul"; }
+      cikti.push(`<li>${satirIci(maddeSatir[1])}</li>`);
+      continue;
+    }
+    const siraliSatir = s.match(/^\d+[.)]\s+(.+)$/);
+    if (siraliSatir) {
+      paraKapat();
+      if (liste !== "ol") { listeKapat(); cikti.push("<ol>"); liste = "ol"; }
+      cikti.push(`<li>${satirIci(siraliSatir[1])}</li>`);
+      continue;
+    }
+    listeKapat();
+    para.push(satirIci(s));
+  }
+  paraKapat(); listeKapat();
+  return cikti.join("");
+}
+
+// Interactions API yanıt nesnesinden (steps[]) son model metnini çıkarır
+function geminiAdimMetni(etkilesim) {
+  if (!etkilesim || !Array.isArray(etkilesim.steps)) return "";
+  const parcalar = [];
+  for (const adim of etkilesim.steps) {
+    if (adim && adim.type === "model_output" && Array.isArray(adim.content)) {
+      for (const ic of adim.content) if (ic && ic.type === "text" && ic.text) parcalar.push(ic.text);
+    }
+  }
+  return parcalar.join("");
+}
+
+async function geminiDegerlendir(istem, { onMetin, signal }) {
+  const anahtar = geminiAnahtarOku();
+  if (!anahtar) throw new Error(a("geminiAnahtarBos"));
+  let cevap;
+  try {
+    cevap = await fetch(GEMINI_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": anahtar,
+        "Accept": "text/event-stream"
+      },
+      body: JSON.stringify({
+        model: GEMINI_MODEL,
+        input: istem,
+        store: false,
+        stream: true
+      }),
+      signal
+    });
+  } catch (err) {
+    if (err && err.name === "AbortError") throw err;
+    throw new Error(a("geminiHataAg"));
+  }
+  if (!cevap.ok) {
+    if (cevap.status === 401 || cevap.status === 403) throw new Error(a("geminiHataYetki"));
+    if (cevap.status === 429) throw new Error(a("geminiHataKota"));
+    let detay = "";
+    try {
+      const veri = await cevap.json();
+      detay = (veri && veri.error && veri.error.message) ? `: ${veri.error.message}` : "";
+    } catch (e) { /* yoksay */ }
+    throw new Error(`${a("geminiHataGenel")} (${cevap.status})${detay}`);
+  }
+  const tur = cevap.headers.get("content-type") || "";
+  if (!tur.includes("text/event-stream") || !cevap.body) {
+    const veri = await cevap.json();
+    const metin = geminiAdimMetni(veri);
+    if (!metin) throw new Error(a("geminiHataGenel"));
+    onMetin(metin);
+    return metin;
+  }
+  const okuyucu = cevap.body.getReader();
+  const cozu = new TextDecoder("utf-8");
+  let tampon = "";
+  let biriken = "";
+  const blokIsle = blok => {
+    const veriSatirlari = blok.split(/\r?\n/).filter(s => s.startsWith("data:")).map(s => s.slice(5).trimStart());
+    if (!veriSatirlari.length) return;
+    const ham = veriSatirlari.join("\n").trim();
+    if (!ham || ham === "[DONE]") return;
+    let ev;
+    try { ev = JSON.parse(ham); } catch (e) { return; }
+    if (ev.event_type === "error" || ev.error) {
+      const m = (ev.error && ev.error.message) || ev.message || a("geminiHataGenel");
+      throw new Error(m);
+    }
+    if (ev.event_type === "step.start" && ev.step && ev.step.type === "model_output" && Array.isArray(ev.step.content)) {
+      for (const ic of ev.step.content) {
+        if (ic && ic.type === "text" && ic.text) { biriken += ic.text; onMetin(biriken); }
+      }
+    } else if (ev.event_type === "step.delta" && ev.delta && ev.delta.type === "text" && ev.delta.text) {
+      biriken += ev.delta.text;
+      onMetin(biriken);
+    } else if (ev.event_type === "interaction.completed" && !biriken && ev.interaction) {
+      const yedek = geminiAdimMetni(ev.interaction);
+      if (yedek) { biriken = yedek; onMetin(biriken); }
+    }
+  };
+  while (true) {
+    const { done, value } = await okuyucu.read();
+    if (done) break;
+    tampon += cozu.decode(value, { stream: true });
+    const bloklar = tampon.split(/\r?\n\r?\n/);
+    tampon = bloklar.pop() || "";
+    for (const b of bloklar) blokIsle(b);
+  }
+  tampon += cozu.decode();
+  if (tampon.trim()) blokIsle(tampon);
+  if (!biriken.trim()) throw new Error(a("geminiHataGenel"));
+  return biriken;
+}
+
+function geminiDurdur() {
+  if (yazili.geminiAbort) { yazili.geminiAbort.abort(); yazili.geminiAbort = null; }
+  yazili.geminiYukleniyor = false;
+}
+
+function geminiCubukHtml(kopyalaId) {
+  const bagli = Boolean(geminiAnahtarOku());
+  return `
+    <div class="gemini-cubuk">
+      <button class="dugme" id="gemini-calistir" type="button" ${yazili.geminiYukleniyor ? "disabled" : ""}>✦ ${a("geminiDugme")}</button>
+      <button class="dugme ikincil" id="${kopyalaId}" type="button">${a("istemDugme")}</button>
+      <button class="dugme ikincil gemini-ayar-btn ${bagli ? "bagli" : ""}" id="gemini-ayar-dugme" type="button" aria-expanded="${yazili.geminiAyarAcik}">⚙ ${bagli ? a("geminiBagli") : a("geminiAnahtarYok")}</button>
+    </div>`;
+}
+
+function geminiAyarHtml() {
+  if (!yazili.geminiAyarAcik) return "";
+  const kayitli = geminiAnahtarOku();
+  const mesaj = yazili.geminiAyarMesaj
+    ? `<p class="gemini-ayar-mesaj ${yazili.geminiAyarHata ? "hata" : ""}">${guvenli(yazili.geminiAyarMesaj)}</p>` : "";
+  return `
+    <div class="gemini-ayar" id="gemini-ayar">
+      <h4>${a("geminiAnahtarBaslik")}</h4>
+      <div class="gemini-ayar-satir">
+        <input type="password" id="gemini-anahtar-girdi" value="${guvenli(kayitli)}" placeholder="${guvenli(a("geminiAnahtarPh"))}" autocomplete="off" spellcheck="false">
+        <button class="dugme kucuk" id="gemini-anahtar-kaydet" type="button">${a("geminiKaydet")}</button>
+        ${kayitli ? `<button class="dugme ikincil kucuk" id="gemini-anahtar-sil" type="button">${a("geminiSil")}</button>` : ""}
+      </div>
+      ${mesaj}
+      <p><a class="kaynak" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">${a("geminiAnahtarAl")} ↗</a></p>
+      <p class="kunye">${a("geminiGizlilik")}</p>
+    </div>`;
+}
+
+function geminiSonucHtml() {
+  const kayitli = geminiSonucOku();
+  if (!kayitli && !yazili.geminiYukleniyor && !yazili.geminiHata) return `<div class="gemini-sonuc" id="gemini-sonuc" hidden></div>`;
+  const araclar = yazili.geminiYukleniyor
+    ? `<button class="dugme ikincil kucuk" id="gemini-durdur" type="button">${a("geminiDurdur")}</button>`
+    : (kayitli ? `<button class="dugme ikincil kucuk" id="gemini-kopyala" type="button">${a("geminiKopyala")}</button><button class="dugme metin kucuk" id="gemini-temizle" type="button">${a("geminiTemizle")}</button>` : "");
+  return `
+    <div class="gemini-sonuc" id="gemini-sonuc" aria-live="polite">
+      <div class="gemini-sonuc-ust">
+        <h3>✦ ${a("geminiBaslik")} <span class="gemini-model-etiket">${GEMINI_MODEL}</span></h3>
+        <div class="gemini-sonuc-arac">${araclar}</div>
+      </div>
+      ${yazili.geminiYukleniyor ? `<p class="gemini-durum" id="gemini-durum">${a("geminiCalisiyor")}</p>` : ""}
+      ${yazili.geminiHata ? `<p class="gemini-hata" role="alert">${guvenli(yazili.geminiHata)}</p>` : ""}
+      <div class="gemini-metin" id="gemini-metin">${kayitli ? markdownGuvenliHtml(kayitli) : ""}</div>
+      ${kayitli ? `<p class="kunye">${a("geminiUyari")}</p>` : ""}
+    </div>`;
+}
+
 // ---------- YAZILI PRATİK ----------
 // ozel: Çıkmış Sorular arşivinden açılan sorunun sırası (yoksa null)
-const yazili = { mod: "kompozisyon", komp: 0, cev: 0, ozel: null, kalan: 0, saat: null, sureDk: 45, ipucu: false, kontrol: false };
+const yazili = { mod: "kompozisyon", komp: 0, cev: 0, ozel: null, kalan: 0, saat: null, sureDk: 45, ipucu: false, kontrol: false, geminiAyarAcik: false, geminiAyarMesaj: "", geminiAyarHata: false, geminiYukleniyor: false, geminiHata: "", geminiAbort: null };
 const taslakAnahtar = () => yazili.mod === "kompozisyon" && yazili.ozel !== null
   ? `tdp-taslak-arsiv-${ARSIV[yazili.ozel].yil}-${sade(ARSIV[yazili.ozel].konu.tr).slice(0, 40)}`
   : `tdp-taslak-${yazili.mod}-${yazili.mod === "kompozisyon" ? yazili.komp : yazili.cev}`;
@@ -1377,7 +1586,9 @@ function yaziliCiz() {
           <p class="quiz-soru">${guvenli(t(k.soru))}</p>
           ${sayac}
           <textarea id="yazi-metin" rows="16" placeholder="${guvenli(a("kompYaz"))}">${guvenli(taslakOku())}</textarea>
-          ${istemDugme("istem-komp")}
+          ${geminiCubukHtml("istem-komp")}
+          ${geminiAyarHtml()}
+          ${geminiSonucHtml()}
           <div class="istem-kutu" id="istem-kutu" hidden></div>
         </div>
         <aside>
@@ -1405,7 +1616,9 @@ function yaziliCiz() {
         ${sayac}
         <textarea id="yazi-metin" rows="7" placeholder="${guvenli(a("cevYaz"))}">${guvenli(metin)}</textarea>
         <div class="dugmeler"><button class="dugme" id="cev-kontrol">${a("cevKontrol")}</button></div>
-        ${istemDugme("istem-cev")}
+        ${geminiCubukHtml("istem-cev")}
+        ${geminiAyarHtml()}
+        ${geminiSonucHtml()}
         <div class="istem-kutu" id="istem-kutu" hidden></div>
       </div>
       ${kontrol}`;
@@ -1419,9 +1632,95 @@ function yaziliCiz() {
 function yaziSaatDurdur() { clearInterval(yazili.saat); yazili.saat = null; }
 document.getElementById("yazili").addEventListener("click", e => {
   const mod = e.target.closest("[data-mod]");
-  if (mod) { yazili.mod = mod.dataset.mod; yazili.kontrol = false; yazili.ipucu = false; yaziSaatDurdur(); yazili.kalan = 0; yaziliCiz(); return; }
+  if (mod) { geminiDurdur(); yazili.geminiHata = ""; yazili.mod = mod.dataset.mod; yazili.kontrol = false; yazili.ipucu = false; yaziSaatDurdur(); yazili.kalan = 0; yaziliCiz(); return; }
   if (e.target.id === "komp-ipucu") { yazili.ipucu = true; yaziliCiz(); return; }
   if (e.target.id === "cev-kontrol") { yazili.kontrol = true; yaziliCiz(); return; }
+  if (e.target.closest("#gemini-ayar-dugme")) {
+    yazili.geminiAyarAcik = !yazili.geminiAyarAcik;
+    yazili.geminiAyarMesaj = ""; yazili.geminiAyarHata = false;
+    yaziliCiz();
+    if (yazili.geminiAyarAcik) { const g = document.getElementById("gemini-anahtar-girdi"); if (g) g.focus(); }
+    return;
+  }
+  if (e.target.id === "gemini-anahtar-kaydet") {
+    const g = document.getElementById("gemini-anahtar-girdi");
+    const deger = g ? g.value.trim() : "";
+    if (!deger) { yazili.geminiAyarMesaj = a("geminiAnahtarBos"); yazili.geminiAyarHata = true; yaziliCiz(); return; }
+    geminiAnahtarYaz(deger);
+    yazili.geminiAyarMesaj = a("geminiKaydedildi"); yazili.geminiAyarHata = false; yazili.geminiHata = "";
+    yaziliCiz(); return;
+  }
+  if (e.target.id === "gemini-anahtar-sil") {
+    geminiAnahtarSil();
+    yazili.geminiAyarMesaj = a("geminiSilindi"); yazili.geminiAyarHata = false;
+    yaziliCiz(); return;
+  }
+  if (e.target.id === "gemini-durdur") {
+    geminiDurdur();
+    yazili.geminiHata = a("geminiDurduruldu");
+    yaziliCiz(); return;
+  }
+  if (e.target.id === "gemini-temizle") {
+    geminiSonucSil();
+    yazili.geminiHata = "";
+    yaziliCiz(); return;
+  }
+  if (e.target.id === "gemini-kopyala") {
+    const kayitli = geminiSonucOku();
+    if (kayitli) panoyaKopyala(kayitli).then(tamam => {
+      if (tamam) { e.target.textContent = a("geminiKopyalandi"); setTimeout(() => { if (e.target) e.target.textContent = a("geminiKopyala"); }, 1800); }
+    });
+    return;
+  }
+  if (e.target.id === "gemini-calistir") {
+    const metin = document.getElementById("yazi-metin").value;
+    const enAz = yazili.mod === "kompozisyon" ? 20 : 10;
+    if (kelimeSay(metin) < enAz) {
+      yazili.geminiHata = a("istemKisa").replace("20", enAz);
+      yaziliCiz(); return;
+    }
+    if (!geminiAnahtarOku()) {
+      yazili.geminiAyarAcik = true;
+      yazili.geminiAyarMesaj = a("geminiAnahtarBos"); yazili.geminiAyarHata = true;
+      yaziliCiz();
+      const g = document.getElementById("gemini-anahtar-girdi"); if (g) g.focus();
+      return;
+    }
+    const istem = yazili.mod === "kompozisyon"
+      ? istemKompozisyon(yazili.ozel !== null ? ozelKompozisyon(yazili.ozel) : KOMPOZISYON[yazili.komp], metin)
+      : istemCeviri(CEVIRI[yazili.cev], metin);
+    geminiDurdur();
+    const ac = new AbortController();
+    const hedefAnahtar = taslakAnahtar();
+    yazili.geminiAbort = ac;
+    yazili.geminiYukleniyor = true;
+    yazili.geminiHata = "";
+    yazili.geminiAyarAcik = false;
+    geminiSonucSil();
+    yaziliCiz();
+    geminiDegerlendir(istem, {
+      signal: ac.signal,
+      onMetin: parca => {
+        if (taslakAnahtar() !== hedefAnahtar || yazili.geminiAbort !== ac) return;
+        const kutu = document.getElementById("gemini-metin");
+        if (kutu) kutu.innerHTML = markdownGuvenliHtml(parca);
+      }
+    }).then(sonuc => {
+      if (yazili.geminiAbort !== ac) return;
+      yazili.geminiAbort = null;
+      yazili.geminiYukleniyor = false;
+      try { localStorage.setItem("tdp-gemini-sonuc-" + hedefAnahtar, sonuc); } catch (e) { /* yoksay */ }
+      if (taslakAnahtar() === hedefAnahtar) yaziliCiz();
+    }).catch(err => {
+      if (yazili.geminiAbort !== ac) return;
+      yazili.geminiAbort = null;
+      yazili.geminiYukleniyor = false;
+      if (err && err.name === "AbortError") return;
+      yazili.geminiHata = (err && err.message) ? err.message : a("geminiHataGenel");
+      if (taslakAnahtar() === hedefAnahtar) yaziliCiz();
+    });
+    return;
+  }
   if (e.target.closest("#istem-komp, #istem-cev")) {
     const metin = document.getElementById("yazi-metin").value;
     const enAz = yazili.mod === "kompozisyon" ? 20 : 10;
@@ -1446,9 +1745,16 @@ document.getElementById("yazili").addEventListener("click", e => {
   }
 });
 document.getElementById("yazili").addEventListener("change", e => {
-  if (e.target.id === "komp-sec" && e.target.value !== "ozel") { yazili.komp = Number(e.target.value); yazili.ozel = null; yazili.ipucu = false; yaziliCiz(); }
-  if (e.target.id === "cev-sec") { yazili.cev = Number(e.target.value); yazili.kontrol = false; yaziliCiz(); }
+  if (e.target.id === "komp-sec" && e.target.value !== "ozel") { geminiDurdur(); yazili.geminiHata = ""; yazili.komp = Number(e.target.value); yazili.ozel = null; yazili.ipucu = false; yaziliCiz(); }
+  if (e.target.id === "cev-sec") { geminiDurdur(); yazili.geminiHata = ""; yazili.cev = Number(e.target.value); yazili.kontrol = false; yaziliCiz(); }
   if (e.target.id === "yazi-sure") { yazili.sureDk = Number(e.target.value); yaziSaatDurdur(); yazili.kalan = 0; yaziliCiz(); }
+});
+document.getElementById("yazili").addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.id === "gemini-anahtar-girdi") {
+    e.preventDefault();
+    const btn = document.getElementById("gemini-anahtar-kaydet");
+    if (btn) btn.click();
+  }
 });
 
 // ---------- SÖZLÜK ----------
@@ -1741,7 +2047,7 @@ arsivBolum.addEventListener("mouseleave", balonGizle);
 // Arşivdeki bir soruyla Yazılı Pratik'i aç
 function arsivPratik(i) {
   const s = ARSIV[i];
-  yaziSaatDurdur(); yazili.kalan = 0; yazili.ipucu = false; yazili.kontrol = false;
+  geminiDurdur(); yazili.geminiHata = ""; yaziSaatDurdur(); yazili.kalan = 0; yazili.ipucu = false; yazili.kontrol = false;
   if (s.bolum === "cev") { yazili.mod = "ceviri"; yazili.ozel = null; }
   else { yazili.mod = "kompozisyon"; yazili.ozel = i; }
   yaziliCiz();
