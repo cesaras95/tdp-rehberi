@@ -7,9 +7,107 @@
 // konu: politikalar.js'deki bir id (ilgili karta link verir)
 // =============================================================
 
-const SON_GUNCELLEME = { tr: "9 Kasım 2026", en: "9 November 2026" };
+const SON_GUNCELLEME = { tr: "25 Aralık 2026", en: "25 December 2026" };
 
 const DUYURULAR = [
+  {
+    tarih: "2026-12-24",
+    baslik: { tr: "MSB: S-400 mülkiyetinden çıkış süreci başlatıldı", en: "Ministry of National Defence: process to relinquish S-400 ownership initiated" },
+    ozet: {
+      tr: "Millî Savunma Bakanlığı 24 Aralık'ta, Rus yapımı S-400 hava savunma sistemlerinin mülkiyetinden çıkış sürecinin başlatıldığını açıkladı. Bakanlık, devir sürecinin tamamlanmasıyla CAATSA yaptırımlarının kaldırılması ve F-35 programına dönüşün önündeki yasal engellerin aşılmasının eş zamanlı ilerleyeceğini bildirdi. Gelişme, Cumhurbaşkanı Erdoğan ile ABD Başkanı Trump'ın 14–15 Aralık'ta Miami'deki G20 Zirvesi marjında yaptığı görüşmenin ardından geldi.",
+      en: "On 24 December, the Ministry of National Defence announced that Türkiye had initiated the process to relinquish ownership of its Russian-made S-400 air defence systems. The Ministry stated that once the transfer is completed, the lifting of US CAATSA sanctions and the removal of legal barriers to returning to the F-35 programme would proceed in tandem. The announcement followed talks between President Erdoğan and US President Trump on the margins of the G20 Summit in Miami on 14–15 December."
+    },
+    sinavNotu: {
+      tr: "Türkiye 2019'da F-35 programından çıkarılmış, 2020'de CAATSA yaptırımlarına tabi tutulmuştu. ABD yasalarına göre F-35 satışının önünün açılması için ABD yönetiminin Türkiye'nin artık S-400'e sahip olmadığını Kongre'ye resmen teyit etmesi gerekiyor.",
+      en: "Türkiye was removed from the F-35 programme in 2019 and placed under CAATSA sanctions in 2020. Under US law, the administration must formally certify to Congress that Türkiye no longer possesses the S-400 systems before F-35 sales can proceed."
+    },
+    konu: "nato-abd", tur: "resmi",
+    kaynak: "https://www.aa.com.tr/en/turkiye/turkiye-began-process-to-relinquish-ownership-of-s-400-air-defense-defense-ministry/4169714"
+  },
+  {
+    tarih: "2026-12-23",
+    baslik: { tr: "17. Büyükelçiler Konferansı Antalya'da yapıldı", en: "17th Ambassadors Conference held in Antalya" },
+    ozet: {
+      tr: "19–23 Aralık tarihlerinde Antalya'da ilk kez istişare ve değerlendirme ('retreat') formatında düzenlenen 17. Büyükelçiler Konferansı'na Bakan Fidan başkanlık etti; küresel belirsizlikler, yapay zekâ, tedarik zincirleri ve bölgesel öncelikler ele alındı. Cumhurbaşkanı Erdoğan 23 Aralık'ta Ankara'da büyükelçilere hitap etti. Fidan aynı dönemde yayımlanan SAM makalesinde de 'bölgesel sahiplenme' ve stratejik özerklik çerçevesini vurguladı.",
+      en: "Chaired by Minister Fidan, the 17th Ambassadors Conference met in Antalya on 19–23 December in a consultative retreat format for the first time, reviewing global uncertainty, artificial intelligence, supply chains and regional priorities. President Erdoğan addressed the ambassadors in Ankara on 23 December. In a SAM paper published in the same period, Fidan likewise emphasised 'regional ownership' and strategic autonomy."
+    },
+    sinavNotu: {
+      tr: "Büyükelçiler Konferansı, Türk dış politikasının yıllık yönelimlerini ve kurumsal önceliklerini izlemek için temel başvuru kaynağıdır. 'Bölgesel sahiplenme', 'stratejik özerklik' ve 'çok katmanlı diplomasi' kavramları yazılı ve mülakat sınavlarında öne çıkıyor.",
+      en: "The Ambassadors Conference is a primary reference for tracking Türkiye's annual foreign policy priorities. 'Regional ownership', 'strategic autonomy' and 'multi-layered diplomacy' are prominent concepts in both written exams and interviews."
+    },
+    konu: "arabuluculuk", tur: "resmi",
+    kaynak: "https://www.mfa.gov.tr/no_-251_-xvii-buyukelciler-konferansi-hk.en.mfa"
+  },
+  {
+    tarih: "2026-12-18",
+    baslik: { tr: "Berlin'de R4+E4 Dışişleri Bakanları ve Gazze Temas Grubu toplantıları", en: "R4+E4 Foreign Ministers and Gaza Contact Group meetings in Berlin" },
+    ozet: {
+      tr: "Bakan Fidan, Berlin'de R4 (Türkiye, Mısır, Pakistan, Suudi Arabistan) ile E4 (Almanya, Fransa, İtalya, Birleşik Krallık) dışişleri bakanları toplantısına katıldı; toplantı marjında İİT–Arap Ligi Gazze Temas Grubu ve Ürdün'le bölgesel istişareler de yapıldı. Ortak açıklamalarda Gazze'deki insani kriz, Kızıldeniz ve Körfez'de deniz ulaşım güvenliği ile ABD–İran diplomasisi ele alındı.",
+      en: "Minister Fidan attended the R4 (Türkiye, Egypt, Pakistan, Saudi Arabia) and E4 (Germany, France, Italy, the United Kingdom) foreign ministers' meeting in Berlin, alongside consultations of the OIC–Arab League Gaza Contact Group and talks with Jordan. Joint statements addressed the humanitarian crisis in Gaza, maritime navigation security in the Red Sea and the Gulf, and US–Iran diplomacy."
+    },
+    sinavNotu: {
+      tr: "Ekim 2026'da İstanbul'da R4+E3 olarak başlayan mekanizmaya İtalya'nın da katılmasıyla format R4+E4'e genişledi. Çok taraflı kurumların tıkandığı dönemde 'minilateral' (küçük gruplu) diplomasi örneği olarak dikkat çekiyor.",
+      en: "With Italy joining the format launched as R4+E3 in Istanbul in October 2026, the mechanism expanded to R4+E4. It is a notable example of 'minilateral' diplomacy at a time when multilateral institutions face deadlock."
+    },
+    konu: "filistin", tur: "resmi",
+    kaynak: "https://www.mfa.gov.tr/joint-statement-of-r4-e4-berlin-18-december-2026.en.mfa"
+  },
+  {
+    tarih: "2026-12-11",
+    baslik: { tr: "Kıbrıs: New York'ta BM üçlü görüşmesi ve yeni geçiş kapıları uzlaşısı", en: "Cyprus: UN trilateral meeting in New York and agreement on new crossing points" },
+    ozet: {
+      tr: "BM Genel Sekreteri Guterres'in ev sahipliğinde 10–11 Aralık'ta New York'ta bir araya gelen KKTC Cumhurbaşkanı Erhürman ile Rum lider Hristodulidis, yeni geçiş noktalarının açılması (Haspolat, Gaziler/Kiracıköy, Eylence) ve üç aylık bir hazırlık yol haritası üzerinde uzlaştı. Dışişleri Bakanlığı Sözcüsü Öncü Keçeli, güven artırıcı işbirliği sürecini olumlu karşıladıklarını belirtti ve kalıcı çözümün Kıbrıslı Türklerin egemen eşitliği ile eşit uluslararası statüsüne dayanması gerektiğini yineledi.",
+      en: "Meeting in New York on 10–11 December under UN Secretary-General Guterres's auspices, TRNC President Erhürman and Greek Cypriot leader Christodoulides agreed to open new crossing points (Haspolat/Mia Milia, Gaziler/Athienou, Eylence/Aglandjia) and adopted a three-month preparatory road map. Ministry of Foreign Affairs Spokesperson Öncü Keçeli welcomed the continuation of trust-building cooperation and reiterated that a lasting settlement must rest on the sovereign equality and equal international status of the Turkish Cypriot people."
+    },
+    sinavNotu: {
+      tr: "Güven artırıcı önlemler (CBMs) ile nihai çözüm modeli arasındaki ayrım önemlidir: taraflar geçiş noktalarında ilerlerken Türkiye ve KKTC egemen eşitlik temelini, Rum tarafı ise federasyon çerçevesini savunmayı sürdürüyor.",
+      en: "The distinction between confidence building measures (CBMs) and the final settlement model is key: while progress was made on crossing points, Türkiye and the TRNC maintain their sovereign equality stance whereas the Greek Cypriot side continues to advocate a federal framework."
+    },
+    konu: "kibris", tur: "resmi",
+    kaynak: "https://www.mfa.gov.tr/sc_-17_-disisleri-bakanligi-sozcusu-oncu-keceli-nin-kibris-konusunda-bm-genel-sekreteri-nin-uhdesinde-yapilan-uclu-gorusme-hk-sc.en.mfa"
+  },
+  {
+    tarih: "2026-12-04",
+    baslik: { tr: "Türkiye–Kanada serbest ticaret müzakerelerinin ilk turu Ankara'da tamamlandı", en: "First round of Türkiye–Canada free trade negotiations concludes in Ankara" },
+    ozet: {
+      tr: "Ekim'deki stratejik ortaklık kararının ardından Türkiye ile Kanada arasında kapsamlı Serbest Ticaret Anlaşması (STA) müzakerelerinin ilk turu 30 Kasım–4 Aralık'ta Ankara'da yapıldı. Görüşmelerde mal ticaretinde pazara erişim, bitki ve hayvan sağlığı önlemleri, finansal hizmetler ve sürdürülebilir kalkınma başlıklarının çerçevesi ele alındı; bağlayıcı tarife takvimi sonraki turlara bırakıldı.",
+      en: "Following October's strategic partnership decision, Türkiye and Canada held the first round of comprehensive Free Trade Agreement (FTA) negotiations in Ankara from 30 November to 4 December. Discussions covered framework issues including market access for goods, sanitary and phytosanitary measures, financial services and sustainable development, with binding tariff schedules left to later rounds."
+    },
+    sinavNotu: {
+      tr: "Türkiye'nin AB Gümrük Birliği üyeliği nedeniyle üçüncü ülkelerle STA müzakerelerinde AB ortak ticaret politikasıyla uyum zorunluluğu yazılı sınavlarda sık sorulan bir başlıktır (Gümrük Birliği asimetrisi).",
+      en: "Because of its Customs Union with the EU, Türkiye's obligation to align with the EU's common commercial policy when negotiating FTAs with third countries (Customs Union asymmetry) is a frequent written exam topic."
+    },
+    konu: "enerji-iklim", tur: "haber",
+    kaynak: "https://www.azernews.az/region/269004.html"
+  },
+  {
+    tarih: "2026-11-27",
+    baslik: { tr: "Mekke Savunma İttifakı yürürlük sürecini tamamladı; İslamabad'da 2. Komite toplantısı", en: "Makkah Alliance for Defence completes Turkish ratification; 2nd Committee meeting in Islamabad" },
+    ozet: {
+      tr: "Türkiye, Suudi Arabistan ve Pakistan arasındaki Mekke Ortak Savunma Anlaşması'nın onay süreci Türkiye'de 27 Kasım'da Resmî Gazete'de yayımlanarak tamamlandı. Aynı gün İslamabad'da Bakan Fidan, Millî Savunma Bakanı Güler ve Genelkurmay Başkanı Orgeneral Bayraktaroğlu'nun katılımıyla Stratejik Siyasi ve Savunma Komitesi'nin ikinci toplantısı yapıldı; bir üyeye saldırının üçüne yapılmış sayılacağı ilkesi yinelendi ve Suudi Arabistan'da kurulacak sekreteryanın işleyişi değerlendirildi.",
+      en: "Türkiye completed domestic ratification of the Makkah Joint Defence Agreement with Saudi Arabia and Pakistan upon publication in the Official Gazette on 27 November. On the same day, Ministers Fidan and Güler and Chief of General Staff Gen. Bayraktaroğlu attended the second Strategic Political and Defence Committee meeting in Islamabad, reaffirming that an armed attack against one member is an attack against all and reviewing the operationalisation of the Alliance's Secretariat in Saudi Arabia."
+    },
+    sinavNotu: {
+      tr: "Anlaşmanın ortak savunma maddesi NATO'nun 5. maddesiyle karşılaştırılarak mülakatlarda sorulabilir. NATO üyeliğiyle birlikte bölgesel savunma paktı yürütülmesi, Türkiye'nin çok boyutlu güvenlik politikasının güncel bir örneğidir.",
+      en: "The pact's collective defence clause may be compared with NATO's Article 5 in interviews. Maintaining a regional defence alliance alongside NATO membership illustrates Türkiye's multi-dimensional security policy."
+    },
+    konu: "iran-korfez", tur: "resmi",
+    kaynak: "https://www.mfa.gov.tr/second-meeting-of-the-strategic-political-and-defence-committee-s-pdc-of-the-makkah-alliance-for-defence-islamabad--27-november-2026.en.mfa"
+  },
+  {
+    tarih: "2026-11-22",
+    baslik: { tr: "COP31 Antalya İklim Konferansı kapsayıcı anlaşma olmadan kapandı", en: "COP31 Antalya Climate Conference closes without an overarching agreement" },
+    ozet: {
+      tr: "9 Kasım'da Antalya'da başlayan BM İklim Değişikliği Konferansı (COP31), iki günlük uzatmanın ardından 22 Kasım'da kapsayıcı bir siyasi sonuç belgesi ('Antalya Paktı') üzerinde uzlaşı sağlanamadan sona erdi. AB, Birleşik Krallık ve küçük ada devletleri taslak metnin fosil yakıtlardan çıkış dilini zayıflattığı gerekçesiyle karşı çıktı; konferansta yalnızca uyum ve adil geçişe dair sınırlı teknik kararlar ile gönüllü girişimler kabul edildi.",
+      en: "The UN Climate Change Conference (COP31), which opened in Antalya on 9 November, closed on 22 November after two days of overtime without consensus on an overarching cover decision ('Antalya Pact'). The EU, the UK and small island states objected that the draft weakened language on transitioning away from fossil fuels; only limited technical decisions on adaptation and just transition, along with voluntary pledges, were adopted."
+    },
+    sinavNotu: {
+      tr: "Türkiye'nin ev sahipliği, Avustralya'nın müzakere başkanlığı yaptığı ikili model çok taraflı iklim diplomasisinde bir ilkti. Fosil yakıt üreticileri ile AB/ada devletleri arasındaki ayrışma ve 'ortak fakat farklılaştırılmış sorumluluklar' ilkesi sınavda öne çıkan kavramlardır.",
+      en: "The dual model—Türkiye hosting while Australia presided over negotiations—was unprecedented in climate diplomacy. Divisions between fossil fuel producers and the EU/island states, and the principle of 'common but differentiated responsibilities', are key exam themes."
+    },
+    konu: "enerji-iklim", tur: "haber",
+    kaynak: "https://www.un.org/en/climatechange/cop31"
+  },
   {
     tarih: "2026-11-09",
     baslik: { tr: "COP31 İklim Konferansı Antalya'da başladı", en: "COP31 Climate Change Conference opens in Antalya" },
@@ -121,119 +219,27 @@ const DUYURULAR = [
     },
     konu: "nato-abd", tur: "resmi",
     kaynak: "https://www.mfa.gov.tr/sayin-bakanimizin-g20-disisleri-bakanlari-toplantisi-na-katilimi-30-31-ekim-2026-atlanta.en.mfa"
-  },
-  {
-    tarih: "2026-10-23",
-    baslik: { tr: "9. İstanbul Arabuluculuk Konferansı", en: "9th Istanbul Mediation Conference" },
-    ozet: {
-      tr: "23-24 Ekim'de 'Barış için Ortaklıklar ve Yeni Perspektifler: Değişen Dünyada Arabuluculuk' temasıyla düzenlendi. Seri 2012'den beri yapılıyor.",
-      en: "Held on 23–24 October under the theme 'Partnerships for Peace and New Perspectives: Mediation in a Changing World'. The series has been held since 2012."
-    },
-    sinavNotu: {
-      tr: "Türkiye'nin arabuluculuk kimliği: BM'de Finlandiya ile 2010 'Arabuluculuk Yoluyla Barış' girişimi; BM, AGİT ve İİT'de Arabuluculuk Dostları Grubu eş başkanlığı.",
-      en: "Türkiye's mediation identity: the 2010 'Mediation for Peace' initiative with Finland at the UN; co-chairing the Groups of Friends of Mediation at the UN, OSCE and OIC."
-    },
-    konu: "arabuluculuk", tur: "resmi",
-    kaynak: "https://www.mfa.gov.tr/no_-204_-9-istanbul-arabuluculuk-konferansi-hk.tr.mfa"
-  },
-  {
-    tarih: "2026-10-23",
-    baslik: { tr: "İstanbul'da R4 ve R4+E3 dışişleri bakanları toplantıları", en: "R4 and R4+E3 meetings of ministers of foreign affairs in Istanbul" },
-    ozet: {
-      tr: "Bakan Fidan, R4 (Türkiye, Mısır, Pakistan, Suudi Arabistan) ve R4+E3 (Almanya, Birleşik Krallık, Fransa) formatındaki toplantılara ev sahipliği yaptı. Basına yansıyan bilgilere göre gündemde Filistin, Yemen, Hürmüz Boğazı ve Rusya-Ukrayna vardı; tarafların düzenli toplanma kararı aldığı bildirildi.",
-      en: "Minister Fidan hosted meetings in the R4 (Türkiye, Egypt, Pakistan, Saudi Arabia) and R4+E3 (Germany, the UK, France) formats. According to press reports, the agenda covered Palestine, Yemen, the Strait of Hormuz and Russia–Ukraine, and the parties agreed to meet regularly."
-    },
-    sinavNotu: {
-      tr: "Türkiye'nin Avrupa ile bölge ülkeleri arasında platform rolü ve \"minilateral\" (küçük gruplu) diplomasi örneği. Bazı basın kaynakları İtalya'yı da saydı; Bakanlığın resmî açıklaması ise yedi ülkeyi (R4+E3) belirtiyor. Resmî kaynağı esas al.",
-      en: "An example of Türkiye's platform role between Europe and regional states and of 'minilateral' diplomacy. Some press reports also listed Italy; the Ministry's official statement names seven countries (R4+E3). Rely on the official source."
-    },
-    konu: "arabuluculuk", tur: "resmi",
-    kaynak: "https://www.mfa.gov.tr/no_-203_-r4-ve-r4_e3-disisleri-bakanlari-toplantilari-hk.tr.mfa"
-  },
-  {
-    tarih: "2026-10-22",
-    baslik: { tr: "Türkiye–Kanada stratejik ortaklık", en: "Türkiye–Canada strategic partnership" },
-    ozet: {
-      tr: "Kanada Başbakanı Carney'nin ziyaretinde ilişkiler stratejik ortaklık düzeyine çıkarıldı. Enerji, savunma ve hava taşımacılığı anlaşmaları imzalandı. Serbest ticaret müzakerelerinin Kasım sonunda Ankara'da başlaması planlandı.",
-      en: "During Prime Minister Carney's visit, relations were upgraded to a strategic partnership. Agreements on energy, defence and air transport were signed. Free trade negotiations are planned to start in Ankara at the end of November."
-    },
-    sinavNotu: {
-      tr: "Orta güçler arası işbirliği örneği. Kanadalı bir şirket Türkiye'nin üçüncü nükleer santrali için rekabette (enerji başlığıyla bağlantı).",
-      en: "An example of cooperation between middle powers. A Canadian company is competing for Türkiye's third nuclear power plant (link to the energy topic)."
-    },
-    konu: "enerji-iklim", tur: "haber",
-    kaynak: "https://www.institude.org/news-bulletins/weekly-news-bulletin-on-turkey-october-26-2026"
-  },
-  {
-    tarih: "2026-10-21",
-    baslik: { tr: "'Badr' savunma işbirliği mutabakatı", en: "'Badr' defence cooperation memorandum" },
-    ozet: {
-      tr: "Türkiye, Katar, Pakistan ve Endonezya Doha'da savunma sanayii ve ortak üretimi güçlendirmeye yönelik bir mutabakat imzaladı.",
-      en: "Türkiye, Qatar, Pakistan and Indonesia signed a memorandum in Doha to strengthen defence industry ties and joint production."
-    },
-    sinavNotu: {
-      tr: "Savunma sanayii diplomasisi ve İslam ülkeleriyle yeni güvenlik ağları. NATO üyeliğiyle uyumu tartışma konusu.",
-      en: "Defence industry diplomacy and new security networks with Muslim-majority countries. Its compatibility with NATO membership is a topic for debate."
-    },
-    konu: "iran-korfez", tur: "haber",
-    kaynak: "https://www.institude.org/news-bulletins/weekly-news-bulletin-on-turkey-october-26-2026"
-  },
-  {
-    tarih: "2026-10-20",
-    baslik: { tr: "Mekke savunma paktı TBMM'ye sunuldu", en: "Mecca defence pact submitted to Parliament" },
-    ozet: {
-      tr: "Türkiye, Suudi Arabistan ve Pakistan arasındaki savunma paktı onay için Meclis'e sunuldu. Pakt, üç ülke de onayladıktan sonra en az 10 yıl bağlayıcı olacak.",
-      en: "The defence pact between Türkiye, Saudi Arabia and Pakistan was submitted to Parliament for ratification. Once all three ratify it, the pact will be binding for at least 10 years."
-    },
-    sinavNotu: {
-      tr: "Uluslararası antlaşmaların TBMM onayı (Anayasa md. 90) ve Körfez ile güvenlik ilişkilerinin kurumsallaşması.",
-      en: "Parliamentary ratification of international treaties (Constitution, Art. 90) and the institutionalisation of security relations with the Gulf."
-    },
-    konu: "iran-korfez", tur: "haber",
-    kaynak: "https://www.institude.org/news-bulletins/weekly-news-bulletin-on-turkey-october-26-2026"
-  },
-  {
-    tarih: "2026-10-20",
-    baslik: { tr: "Doğu Libya, 2019 deniz yetki alanları mutabakatını onayladı", en: "Eastern Libya ratifies the 2019 maritime jurisdiction memorandum" },
-    ozet: {
-      tr: "Bingazi merkezli Temsilciler Meclisi, Türkiye-Libya mutabakatını onayladı ve 2020'deki Türkiye boykotunu kaldırdı. AB mutabakatı geçersiz saydığını yineledi; Yunanistan ve Mısır kendi anlaşmalarını genişletmeyi görüşmeye karar verdi.",
-      en: "The Benghazi-based House of Representatives ratified the Türkiye–Libya memorandum and lifted its 2020 boycott of Türkiye. The EU reiterated that it considers the memorandum void; Greece and Egypt agreed to discuss extending their own agreement."
-    },
-    sinavNotu: {
-      tr: "Doğu Akdeniz başlığı için kritik gelişme. Türkiye'nin Libya'da iki tarafla da temas kurabilmesinin sonucu.",
-      en: "A key development for the Eastern Mediterranean topic, resulting from Türkiye's ability to engage with both sides in Libya."
-    },
-    konu: "ege-akdeniz", tur: "haber",
-    kaynak: "https://www.institude.org/news-bulletins/weekly-news-bulletin-on-turkey-october-26-2026"
-  },
-  {
-    tarih: "2026-09-17",
-    baslik: { tr: "Kıbrıs: BM çatısında liderler görüşmesi", en: "Cyprus: leaders' meeting under UN auspices" },
-    ozet: {
-      tr: "KKTC Cumhurbaşkanı Erhürman ile Rum lider Hristodulidis Lefkoşa'da görüştü. Güven artırıcı önlemlerde ve yeni geçiş noktalarında uzlaşı sağlanamadı; liderler BM Genel Sekreteri'ne bilgi verdi.",
-      en: "TRNC President Erhürman and Greek Cypriot leader Christodoulides met in Nicosia. No agreement was reached on confidence building measures or new crossing points; the leaders briefed the Secretary General of the UN."
-    },
-    sinavNotu: {
-      tr: "Güven artırıcı önlemler (CBMs) kavramı ve müzakerelerin bugünkü durumu. Rum tarafının İsrail ile yakınlaşması Kıbrıslı Türklerce güveni zedeleyen adım olarak görülüyor.",
-      en: "The concept of confidence building measures (CBMs) and the current state of talks. Turkish Cypriots see the Greek Cypriot side's rapprochement with Israel as a step that undermines trust."
-    },
-    konu: "kibris", tur: "haber",
-    kaynak: "https://www.dailysabah.com/politics/turkish-cypriot-leader-warns-of-trust-erosion-after-cyprus-talks/news"
   }
 ];
 
 // YAKLAŞAN ETKİNLİKLER — tarih geçince "DUYURULAR" listesine taşıyabilirsin
 const YAKLASAN = [
   {
-    tarih: "2026-11-09",
-    baslik: { tr: "COP31 İklim Konferansı — Antalya (9-20 Kasım)", en: "COP31 Climate Change Conference — Antalya (9–20 November)" },
-    not: { tr: "COP Başkanı Bakan Murat Kurum; müzakere başkanlığı Avustralya'da. Dünya Liderleri Zirvesi 11-12 Kasım'da.", en: "COP President: Minister Murat Kurum; Australia presides over the negotiations. The World Leaders' Summit is on 11–12 November." },
-    kaynak: "https://en.wikipedia.org/wiki/2026_United_Nations_Climate_Change_Conference"
+    tarih: "2027-01-01",
+    baslik: { tr: "Litvanya, AB Konseyi dönem başkanlığını devralıyor (1 Ocak – 30 Haziran 2027)", en: "Lithuania assumes the presidency of the Council of the European Union (1 January – 30 June 2027)" },
+    not: { tr: "Türkiye–AB ilişkileri, Gümrük Birliği'nin güncellenmesi ve Avrupa güvenliği dosyaları açısından takip edilecek.", en: "To be followed for Türkiye–EU relations, Customs Union modernisation and European security." },
+    kaynak: "https://lithuanian-presidency.consilium.europa.eu/en/"
   },
   {
-    tarih: "2026-11-30",
-    baslik: { tr: "Türkiye–Kanada serbest ticaret müzakereleri — Ankara", en: "Türkiye–Canada free trade negotiations — Ankara" },
-    not: { tr: "İlk tur 30 Kasım - 4 Aralık arasında planlanıyor.", en: "The first round is planned for 30 November – 4 December." },
-    kaynak: "https://www.institude.org/news-bulletins/weekly-news-bulletin-on-turkey-october-26-2026"
+    tarih: "2027-01-18",
+    baslik: { tr: "Dünya Ekonomik Forumu (WEF) Yıllık Toplantısı — Davos (18–22 Ocak 2027)", en: "World Economic Forum (WEF) Annual Meeting — Davos (18–22 January 2027)" },
+    not: { tr: "Küresel ekonomi, enerji koridorları ve çok taraflı diplomasi temasları.", en: "High-level contacts on the global economy, energy corridors and multilateral diplomacy." },
+    kaynak: "https://events.weforum.org/en/events/world-economic-forum-annual-meeting-2027/home"
+  },
+  {
+    tarih: "2027-02-12",
+    baslik: { tr: "63. Münih Güvenlik Konferansı — Münih (12–14 Şubat 2027)", en: "63rd Munich Security Conference — Munich (12–14 February 2027)" },
+    not: { tr: "NATO, Avrupa güvenlik mimarisi ve bölgesel kriz başlıklarında üst düzey Türk katılımı bekleniyor.", en: "High-level Turkish participation expected on NATO, European security architecture and regional crises." },
+    kaynak: "https://securityconference.org/en/events/msc-2027/"
   }
 ];

@@ -6,9 +6,93 @@
 // baglanti: Bu gelişmenin Türkiye ile ilgisi (sınavda "Türkiye perspektifi" için)
 // =============================================================
 
-const DUNYA_GUNCELLEME = { tr: "9 Kasım 2026", en: "9 November 2026" };
+const DUNYA_GUNCELLEME = { tr: "25 Aralık 2026", en: "25 December 2026" };
 
 const DUNYA = [
+  {
+    tarih: "2026-12-24",
+    bolge: { tr: "Avrasya", en: "Eurasia" },
+    baslik: { tr: "Ukrayna–Rusya: Abu Dabi sonrası esir takasları ve bayram ateşkesleri", en: "Ukraine–Russia: post-Abu Dhabi prisoner swaps and holiday truces" },
+    ozet: {
+      tr: "10–11 Kasım'da Abu Dabi'de ABD arabuluculuğunda yapılan üçlü görüşmeler toprak ve güvenlik güvencelerinde atılım sağlamasa da Aralık ayında binlerce kişinin serbest bırakıldığı geniş kapsamlı esir takaslarının önünü açtı. Başkan Trump'ın girişimiyle Noel ve Yeni Yıl dönemlerini kapsayan kısa süreli, aşamalı ateşkesler duyuruldu; Zelenski, müzakerelerin yeni yıl tatilinin ardından Abu Dabi'de sürmesini önerdi.",
+      en: "Although the US-mediated trilateral talks in Abu Dhabi on 10–11 November yielded no breakthrough on territory or security guarantees, they paved the way for large-scale prisoner exchanges in December returning thousands of captives. Following a push by President Trump, brief phased truces covering Christmas and the New Year were announced; Zelenskyy proposed resuming talks in Abu Dhabi after the holiday period."
+    },
+    baglanti: {
+      tr: "Türkiye, 2022–2025 İstanbul görüşmeleri ve esir takası arabuluculuğuyla öne çıkmıştı; müzakere platformunun ABD–BAE eksenine kayması Türkiye'nin kolaylaştırıcı rolü ve Karadeniz güvenliği açısından izlenmeli.",
+      en: "Türkiye previously stood out through the 2022–2025 Istanbul talks and prisoner-swap mediation; the shift of the negotiating platform to the US–UAE track is worth watching for Türkiye's facilitation role and Black Sea security."
+    },
+    kaynak: "https://kyivindependent.com/zelensky-plans-to-call-trump-on-dec-23-about-air-defenses/"
+  },
+  {
+    tarih: "2026-12-24",
+    bolge: { tr: "Orta Doğu", en: "Middle East" },
+    baslik: { tr: "Hürmüz Boğazı krizi onuncu ayında: ABD refakati ve genişleyen deniz saldırıları", en: "Strait of Hormuz crisis in its tenth month: US escorts and widening maritime attacks" },
+    ozet: {
+      tr: "Şubat 2026'da başlayan ABD–İsrail–İran çatışması onuncu ayına girerken ABD ordusu, deniz refakati altında 4.500'ü aşkın ticari geminin Hürmüz Boğazı'ndan geçtiğini açıkladı. İran'ın kendi deniz ihracatı ABD ablukası altında durma noktasına gelirken CENTCOM mayın döşemeye çalışan insansız deniz araçlarını engellediğini bildirdi; İran bağlantılı unsurların Aralık'ta Basra açıkları dâhil gemiden gemiye petrol transferlerini hedef aldığı aktarıldı.",
+      en: "As the US–Israel–Iran conflict that began in February 2026 enters its tenth month, the US military reported that more than 4,500 commercial vessels had transited the Strait of Hormuz under naval protection. While Iran's own seaborne exports remain choked off by the US blockade, CENTCOM reported intercepting Iranian mine-laying sea drones, and Iran-aligned actors reportedly widened attacks to ship-to-ship oil transfers, including near Basra."
+    },
+    baglanti: {
+      tr: "Küresel petrol stoklarının erimesi ve deniz yollarının güvenliği Türkiye'nin enerji ithalat maliyetlerini doğrudan etkiliyor; kriz, Orta Koridor ve Irak üzerinden Kalkınma Yolu gibi alternatif güzergâhlara verilen önemi artırıyor.",
+      en: "Depleting global oil inventories and maritime insecurity directly affect Türkiye's energy import costs, heightening the importance Ankara places on alternative corridors such as the Middle Corridor and the Development Road through Iraq."
+    },
+    kaynak: "https://www.cnn.com/2026/12/19/business/iran-widens-attacks-threatening-oil-supplies-prices"
+  },
+  {
+    tarih: "2026-12-23",
+    bolge: { tr: "Küresel", en: "Global" },
+    baslik: { tr: "BM Genel Sekreteri seçiminde tıkanıklık: Catherine Pollard geçici olarak atandı", en: "Deadlock in UN Secretary-General selection: Catherine Pollard appointed caretaker" },
+    ozet: {
+      tr: "BM Güvenlik Konseyi, 11 tur gayriresmî yoklama oylamasına rağmen António Guterres'in yerine kalıcı bir adayda uzlaşamayınca 21 Aralık'ta 2846 sayılı kararı oybirliğiyle kabul etti. Karar doğrultusunda BM Genel Kurulu, 23 Aralık'ta Guyana uyruklu BM Genel Sekreter Yardımcısı Catherine Pollard'ı 1 Ocak–28 Şubat 2027 dönemi için geçici (caretaker) Genel Sekreter olarak atadı; karar gereği Pollard kalıcı görev için aday olamayacak.",
+      en: "After 11 informal straw polls failed to yield consensus on a permanent successor to António Guterres, the UN Security Council unanimously adopted Resolution 2846 on 21 December. On 23 December, the General Assembly appointed Catherine Pollard of Guyana, Under-Secretary-General for Management Strategy, Policy and Compliance, as Caretaker Secretary-General from 1 January to 28 February 2027; under the resolution, she is ineligible for the permanent post."
+    },
+    baglanti: {
+      tr: "BM tarihinde nadir görülen bu geçici atama, P5 ülkeleri arasındaki kutuplaşmanın göstergesi. Türkiye'nin Ekim sonunda aday gösterdiği Feridun Sinirlioğlu'nun da yer aldığı süreç 2027 başında yeniden şekillenecek; Türkiye'nin BMGK reformu söylemiyle doğrudan bağlantılı.",
+      en: "This rare caretaker appointment highlights polarisation among the P5 permanent members. The selection process—in which Türkiye nominated Feridun Sinirlioğlu in late October—will resume in early 2027 and connects directly to Türkiye's call for Security Council reform."
+    },
+    kaynak: "https://news.un.org/en/story/2026/12/1169042"
+  },
+  {
+    tarih: "2026-12-16",
+    bolge: { tr: "Avrupa", en: "Europe" },
+    baslik: { tr: "AB Liderler Zirvesi: Ukrayna'ya destek teyit edildi, uzun vadeli bütçe Ocak'a ertelendi", en: "European Council: support for Ukraine reaffirmed, long-term budget deferred to January" },
+    ozet: {
+      tr: "17–18 Aralık için planlanan ve yeni Çok Yıllı Mali Çerçeve'yi (MFF) ele alacak zirve uzlaşı sağlanamaması üzerine 21–22 Ocak 2027'ye ertelendi; AB liderleri 16 Aralık'ta Brüksel'de bir günlük toplantı yaptı. Zirvede Ukrayna'ya siyasi, mali ve askerî desteğin süreceği vurgulandı ve 'Tek Avrupa, Tek Pazar' rekabetçilik gündemi görüşüldü; aynı gün yapılan AB–Hindistan liderler toplantısında serbest ticaret anlaşması imzalandı.",
+      en: "The summit originally scheduled for 17–18 December to negotiate the next Multiannual Financial Framework (MFF) was postponed to 21–22 January 2027 due to a lack of consensus; EU leaders instead held a one-day meeting in Brussels on 16 December. Leaders reaffirmed political, financial and military support for Ukraine and reviewed the 'One Europe, One Market' agenda, while an EU–India leaders' meeting on the same day marked the signing of an EU–India free trade agreement."
+    },
+    baglanti: {
+      tr: "AB–Hindistan STA'sı, Türkiye'nin AB Gümrük Birliği nedeniyle yaşadığı asimetri sorununu (AB'nin STA imzaladığı ülkelerin Türkiye pazarına ayrıcalıklı erişimi) yeniden gündeme taşıyabilir. Ocak 2027'de AB dönem başkanlığı İrlanda'dan Litvanya'ya geçiyor.",
+      en: "The EU–India FTA may bring back to the fore the asymmetry Türkiye faces under the EU Customs Union, whereby countries signing FTAs with the EU gain preferential access to the Turkish market. In January 2027, the EU Council presidency passes from Ireland to Lithuania."
+    },
+    kaynak: "https://newsroom.consilium.europa.eu/events/20261216-european-council-december-2026"
+  },
+  {
+    tarih: "2026-12-15",
+    bolge: { tr: "Küresel", en: "Global" },
+    baslik: { tr: "Miami G20 Zirvesi: Doral Bildirisi kabul edildi, Brezilya imzalamadı", en: "Miami G20 Summit: Doral Declaration adopted, Brazil withholds endorsement" },
+    ozet: {
+      tr: "ABD dönem başkanlığında 14–15 Aralık'ta Miami'de düzenlenen G20 Liderler Zirvesi, ekonomik büyüme, düzenlemelerin azaltılması, enerji egemenliği ve yapay zekâya odaklanan Doral Bildirisi ile sona erdi. Önceki zirvelerin aksine metinde iklim değişikliği hedeflerine ve Ukrayna savaşına açıkça yer verilmedi; Güney Afrika zirveye davet edilmezken Brezilya bildiriyi onaylamayan tek katılımcı ülke oldu.",
+      en: "Held in Miami on 14–15 December under the US presidency, the G20 Leaders' Summit concluded with the Doral Declaration focusing on economic growth, deregulation, energy sovereignty and artificial intelligence. Unlike previous communiqués, the text omitted explicit climate change targets and did not name the war in Ukraine; South Africa was not invited, and Brazil was the sole participating member to withhold endorsement."
+    },
+    baglanti: {
+      tr: "G20'nin kurucu üyesi Türkiye zirvede Cumhurbaşkanı Erdoğan tarafından temsil edildi; zirve marjındaki Erdoğan–Trump görüşmesi S-400 ve F-35 dosyasında yeni bir sürecin önünü açtı (bkz. Türkiye Gündemi).",
+      en: "Türkiye, a founding G20 member, was represented by President Erdoğan; his bilateral meeting with President Trump on the margins paved the way for movement on the S-400 and F-35 files (see Türkiye Agenda)."
+    },
+    kaynak: "https://www.cfr.org/articles/an-expert-breakdown-of-the-2026-g20-summit-in-miami"
+  },
+  {
+    tarih: "2026-11-19",
+    bolge: { tr: "Asya-Pasifik", en: "Asia-Pacific" },
+    baslik: { tr: "Shenzhen APEC Zirvesi'nde ilk ABD–Çin–Rusya üçlü liderler görüşmesi", en: "First US–China–Russia trilateral leaders' meeting at Shenzhen APEC Summit" },
+    ozet: {
+      tr: "Çin'in ev sahipliğinde 18–19 Kasım'da Shenzhen'de yapılan 33. APEC Zirvesi'nde 'Shenzhen Perspektifi' belgesi kabul edildi; ABD Başkanı Trump ile Çin Devlet Başkanı Şi stratejik istikrar için eylem planı hazırlama konusunda anlaştı. Ardından Şi, Trump ve Rusya Devlet Başkanı Putin ilk kez üçlü zirvede bir araya gelerek enerji akışlarının istikrarı, nükleer riskin azaltılması ve BM reformuna değinen dört maddelik bir barış bildirisi yayımladı.",
+      en: "At the 33rd APEC Leaders' Meeting in Shenzhen on 18–19 November, members adopted the 'Shenzhen Outlook', and Presidents Trump and Xi agreed to draft an action plan for strategic stability. Subsequently, Xi, Trump and Russian President Putin held an unprecedented trilateral summit, issuing a four-point declaration addressing stable energy flows, nuclear risk reduction, international court jurisdiction and UN reform."
+    },
+    baglanti: {
+      tr: "Büyük güçler arasındaki doğrudan temaslar ve çok taraflı kurumlardaki yetki tartışmaları, çok kutuplu sistemde orta güçlerin (Türkiye dâhil) denge politikası açısından önemli bir arka plan oluşturuyor.",
+      en: "Direct great-power engagements and debates over the jurisdiction of multilateral institutions provide an important backdrop for middle powers, including Türkiye, pursuing balancing policies in a multipolar system."
+    },
+    kaynak: "https://www.china-briefing.com/news/apec-2026-in-shenzhen-what-the-leaders-meeting-and-trump-xi-talks-mean-for-business/"
+  },
   {
     tarih: "2026-11-08",
     bolge: { tr: "Avrasya", en: "Eurasia" },
@@ -134,100 +218,14 @@ const DUNYA = [
       en: "Brazil is a BRICS and G20 member; it hosted COP30 and is handing over to Türkiye, the COP31 host, in the climate negotiations."
     },
     kaynak: "https://www.bloomberg.com/news/articles/2026-10-25/lula-wins-a-record-fourth-term-in-brazil-in-a-surprise-comeback"
-  },
-  {
-    tarih: "2026-10-27",
-    bolge: { tr: "Orta Doğu", en: "Middle East" },
-    baslik: { tr: "İsrail'de genel seçim", en: "General election in Israel" },
-    ozet: {
-      tr: "İsrail 27 Ekim'de sandığa gidiyor. Kamuoyu yoklamalarına göre ne Netanyahu'nun bloku ne de muhalefet 61 sandalyelik çoğunluğa ulaşabiliyor; uzun bir koalisyon süreci bekleniyor.",
-      en: "Israel goes to the polls on 27 October. Polls suggest neither Netanyahu's bloc nor the opposition will reach the 61-seat majority, pointing to a long coalition process."
-    },
-    baglanti: {
-      tr: "Sonuç; Gazze ateşkesinin ikinci aşaması, Suriye ve Türkiye-İsrail gerilimi açısından belirleyici olabilir.",
-      en: "The outcome may shape the second phase of the Gaza ceasefire, Syria and the Türkiye–Israel tension."
-    },
-    kaynak: "https://mdbriefing.substack.com/p/md-weekly-briefing-week-of-26-october"
-  },
-  {
-    tarih: "2026-10-23",
-    bolge: { tr: "Orta Doğu", en: "Middle East" },
-    baslik: { tr: "Hürmüz Boğazı'nda tanker saldırıları ve petrol şoku", en: "Tanker attacks in the Strait of Hormuz and an oil shock" },
-    ozet: {
-      tr: "Brent petrol Nisan'dan bu yana en yüksek seviyeye çıktı. İran Devrim Muhafızları dokuz tankerin vurulduğunu ya da mayına çarptığını iddia etti; İngiliz deniz ticaret merkezi UKMTO iki saldırıyı doğruladı. Boğazdan günlük geçiş sayısı savaş öncesi seviyenin çok altında.",
-      en: "Brent crude hit its highest level since April. Iran's Revolutionary Guard claimed nine tankers had been hit or mined; the UK maritime trade agency UKMTO confirmed two attacks. Daily transits through the strait remain far below pre-war levels."
-    },
-    baglanti: {
-      tr: "Enerji güvenliği ve enerji fiyatları; Türkiye'nin 'savaşın yayılmaması' çağrısı ve Körfez ile yeni savunma işbirlikleri.",
-      en: "Energy security and energy prices; Türkiye's call to prevent the war from spreading and its new defence cooperation with the Gulf."
-    },
-    kaynak: "https://mdbriefing.substack.com/p/md-weekly-briefing-week-of-26-october"
-  },
-  {
-    tarih: "2026-10-22",
-    bolge: { tr: "Avrasya", en: "Eurasia" },
-    baslik: { tr: "Ukrayna: ABD arabuluculuğunda yeni tur görüşmeler gündemde", en: "Ukraine: new round of US-brokered talks on the agenda" },
-    ozet: {
-      tr: "ABD özel temsilcisi Witkoff, Zelenski ve Putin ile ayrı ayrı görüştü. Kremlin'e göre üçlü görüşmeler muhtemelen Kasım ortasında Abu Dabi'de yapılacak. Taraflar Herson'da insani yardım için yerel ateşkes üzerinde uzlaştı, ancak toprak ve güvenlik güvenceleri konusundaki ayrılıklar sürüyor.",
-      en: "US envoy Witkoff met Zelenskyy and Putin separately. According to the Kremlin, trilateral talks will probably be held in Abu Dhabi in mid-November. The sides agreed a local ceasefire in Kherson for humanitarian aid, but differences over territory and security guarantees remain."
-    },
-    baglanti: {
-      tr: "Türkiye'nin 2022 ve 2025 İstanbul görüşmeleriyle kurduğu platform rolü; müzakere yerinin Körfez'e kayması dikkat çekici.",
-      en: "Türkiye's platform role built through the 2022 and 2025 Istanbul talks; the shift of the venue to the Gulf is noteworthy."
-    },
-    kaynak: "https://www.mprnews.org/story/2026/10/24/ukraine-and-russia-eye-new-peace-talks-but-steep-obstacles-remain"
-  },
-  {
-    tarih: "2026-10-21",
-    bolge: { tr: "Orta Doğu", en: "Middle East" },
-    baslik: { tr: "Husiler Suudi Arabistan'daki enerji altyapısını vurdu", en: "Houthis strike energy infrastructure in Saudi Arabia" },
-    ozet: {
-      tr: "Husi saldırıları Dammam havalimanını ve Şeybe petrol sahasını hedef aldı. Saudi Aramco Dahran'daki genel merkezini boşalttı; ABD Dışişleri Bakanlığı acil olmayan personelin Suudi Arabistan'dan ayrılmasını istedi.",
-      en: "Houthi strikes targeted Dammam airport and the Shaybah oilfield. Saudi Aramco evacuated its Dhahran headquarters, and the US State Department ordered non-emergency staff to leave Saudi Arabia."
-    },
-    baglanti: {
-      tr: "Türkiye-Suudi Arabistan-Pakistan savunma paktının arka planı ve Kızıldeniz/Babülmendep güvenliği.",
-      en: "Background to the Türkiye–Saudi Arabia–Pakistan defence pact and Red Sea/Bab al-Mandab security."
-    },
-    kaynak: "https://mdbriefing.substack.com/p/md-weekly-briefing-week-of-26-october"
-  },
-  {
-    tarih: "2026-10-16",
-    bolge: { tr: "Avrupa", en: "Europe" },
-    baslik: { tr: "AB Liderler Zirvesi: Ukrayna'ya destek, bütçede uzlaşı yok", en: "European Council: support for Ukraine, no deal on the budget" },
-    ozet: {
-      tr: "15-16 Ekim'deki zirvede liderler Ukrayna'ya desteği ve Rusya'ya yaptırımları sürdürdü. Uzun vadeli AB bütçesinde uzlaşı sağlanamadı; 26 Kasım'da olağanüstü zirve yapılacak. Göç ve Çin'e karşı ticari savunma araçları da gündemdeydi.",
-      en: "At the 15–16 October summit, leaders maintained support for Ukraine and sanctions on Russia. No agreement was reached on the long-term EU budget; a special summit will be held on 26 November. Migration and trade defence tools against China were also on the agenda."
-    },
-    baglanti: {
-      tr: "Türkiye-AB ilişkilerinde göç, savunma (SAFE) ve genişleme tartışmalarıyla bağlantılı.",
-      en: "Linked to migration, defence (SAFE) and enlargement debates in Türkiye–EU relations."
-    },
-    kaynak: "https://www.euronews.com/2026/10/16/budget-ukraine-migration-five-takeaways-from-the-eu-leaders-summit"
-  },
-  {
-    tarih: "2026-10-24",
-    bolge: { tr: "Asya-Pasifik", en: "Asia-Pacific" },
-    baslik: { tr: "Kim Jong Un'dan Çin'e günübirlik ziyaret", en: "Kim Jong Un makes a day trip to China" },
-    ozet: {
-      tr: "Kuzey Kore lideri Dandong'u ziyaret etti ve 2014'ten beri kullanılmayan Yeni Yalu Nehri Köprüsü'nden geçti. Ziyaret, Pekin'in Pyongyang üzerindeki etkisini yeniden güçlendirme çabası olarak yorumlanıyor.",
-      en: "The North Korean leader visited Dandong and crossed the New Yalu River Bridge, unused since 2014. The visit is seen as Beijing reasserting its influence over Pyongyang."
-    },
-    baglanti: {
-      tr: "Doğrudan bağlantı sınırlı; büyük güç rekabeti ve Asya-Pasifik dengeleri için genel kültür.",
-      en: "Limited direct link; useful background on great power competition and the Asia-Pacific balance."
-    },
-    kaynak: "https://mdbriefing.substack.com/p/md-weekly-briefing-week-of-26-october"
   }
 ];
 
 // DÜNYA TAKVİMİ — yaklaşan önemli uluslararası tarihler
 const DUNYA_TAKVIM = [
-  { tarih: "2026-11-10", baslik: { tr: "ABD arabuluculuğunda Ukrayna-Rusya görüşmeleri — Abu Dabi (10-11 Kasım)", en: "US-mediated Ukraine–Russia talks — Abu Dhabi (10–11 November)" }, kaynak: "https://lavocedinewyork.com/en/news/2026/11/03/ukraine-russia-talks-to-resume-in-abu-dhabi-nov-10-11-with-u-s-mediation/" },
-  { tarih: "2026-11-11", baslik: { tr: "COP31 Dünya Liderleri Zirvesi — Antalya (11-12 Kasım)", en: "COP31 World Leaders' Summit — Antalya (11–12 November)" }, kaynak: "https://en.wikipedia.org/wiki/2026_United_Nations_Climate_Change_Conference" },
-  { tarih: "2026-11-18", baslik: { tr: "APEC Liderler Zirvesi — Shenzhen (18-19 Kasım); Trump-Xi görüşmesi bekleniyor", en: "APEC Leaders' Meeting — Shenzhen (18–19 November); a Trump–Xi meeting is expected" }, kaynak: "https://mdbriefing.substack.com/p/md-weekly-briefing-week-of-26-october" },
-  { tarih: "2026-11-20", baslik: { tr: "COP31 sona eriyor — Antalya", en: "COP31 closes — Antalya" }, kaynak: "https://www.climateandcapitalmedia.com/cop31-antalya-preview/" },
-  { tarih: "2026-11-26", baslik: { tr: "AB olağanüstü zirvesi (bütçe)", en: "Special European Council (budget)" }, kaynak: "https://www.euronews.com/2026/10/16/budget-ukraine-migration-five-takeaways-from-the-eu-leaders-summit" },
-  { tarih: "2026-12-01", tarihMetin: { tr: "Aralık 2026", en: "December 2026" }, baslik: { tr: "G20 Zirvesi — Miami", en: "G20 Summit — Miami" }, kaynak: "https://www.roic.ai/news/trump-sets-november-apec-and-december-g20-meetings-with-xi-as-trade-truce-faces-january-deadline-09-25-2026" },
-  { tarih: "2027-01-01", baslik: { tr: "Yeni BM Genel Sekreteri göreve başlıyor", en: "New Secretary General of the UN takes office" }, kaynak: "https://news.cgtn.com/news/2026-10-17/UNSC-holds-6th-straw-poll-on-secretary-general-candidates-1RjhPtMoRCo/share_amp.html" }
+  { tarih: "2027-01-01", baslik: { tr: "Geçici BM Genel Sekreteri Catherine Pollard göreve başlıyor (1 Ocak – 28 Şubat 2027)", en: "Caretaker UN Secretary-General Catherine Pollard takes office (1 January – 28 February 2027)" }, kaynak: "https://news.un.org/en/story/2026/12/1169042" },
+  { tarih: "2027-01-01", baslik: { tr: "Litvanya, AB Konseyi dönem başkanlığını devralıyor (Ocak–Haziran 2027)", en: "Lithuania assumes the presidency of the Council of the European Union (January–June 2027)" }, kaynak: "https://lithuanian-presidency.consilium.europa.eu/en/" },
+  { tarih: "2027-01-18", baslik: { tr: "Dünya Ekonomik Forumu (WEF) Yıllık Toplantısı — Davos (18–22 Ocak 2027)", en: "World Economic Forum (WEF) Annual Meeting — Davos (18–22 January 2027)" }, kaynak: "https://events.weforum.org/en/events/world-economic-forum-annual-meeting-2027/home" },
+  { tarih: "2027-01-21", baslik: { tr: "AB Olağanüstü Liderler Zirvesi (uzun vadeli bütçe / MFF) — Brüksel (21–22 Ocak 2027)", en: "Special European Council (long-term budget / MFF) — Brussels (21–22 January 2027)" }, kaynak: "https://www.consilium.europa.eu/en/meetings/calendar/" },
+  { tarih: "2027-02-12", baslik: { tr: "63. Münih Güvenlik Konferansı — Münih (12–14 Şubat 2027)", en: "63rd Munich Security Conference — Munich (12–14 February 2027)" }, kaynak: "https://securityconference.org/en/events/msc-2027/" }
 ];

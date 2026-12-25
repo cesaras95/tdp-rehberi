@@ -1,6 +1,6 @@
 # Haftalık içerik güncellemesi — görev talimatı
 
-Bu dosya, her pazartesi sabahı çalışan Claude zamanlanmış görevinin talimatıdır.
+Bu dosya, her pazartesi 09:00'da (İstanbul) çalışan Antigravity zamanlanmış otomasyonunun (**TDP Rehberi Haftalık Güncelleme**) talimatıdır.
 Görevin davranışını değiştirmek istersen bu dosyayı düzenlemen yeterli.
 
 ## Amaç
