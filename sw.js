@@ -6,7 +6,7 @@
 //
 // Siteyi güncelledikten sonra eski kopyalar silinsin diye SURUM'u değiştir.
 // =============================================================
-const SURUM = "tdp-v31";
+const SURUM = "tdp-v33";
 
 // İlk kurulumda depoya konacak temel dosyalar (büyük sözlük dosyası hariç;
 // o, Sözlük sekmesi ilk açıldığında depoya girer)
@@ -14,7 +14,8 @@ const TEMEL = [
   "./", "index.html", "style.css", "app.js", "atolye_ui.js", "manifest.webmanifest",
   "veri/arayuz.js", "veri/erisim.js", "veri/bildirim.js", "veri/tarih.js", "veri/politikalar.js", "veri/duyurular.js", "veri/dunya.js",
   "veri/sorular.js", "veri/mulakat.js", "veri/quiz_ek.js", "veri/quiz_kitap.js", "veri/arsiv.js", "veri/harita.js", "veri/sinav.js", "veri/bakanlar.js", "veri/temeller.js", "veri/ek_icerik.js", "veri/atolye.js", "veri/otomatik.js",
-  "gorseller/ikon-192.png", "gorseller/turquie-kamaliste-afis.webp", "gorseller/turquie-kemaliste-bust.webp", "gorseller/bayrak.webp"
+  "gorseller/ikon-192.png", "gorseller/turquie-kamaliste-afis.webp", "gorseller/turquie-kemaliste-bust.webp", "gorseller/bayrak.webp",
+  "gorseller/atlas-kure.svg", "gorseller/dunya-ag.svg", "gorseller/karar-sahne.svg"
 ];
 
 self.addEventListener("install", olay => {

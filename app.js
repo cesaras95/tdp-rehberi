@@ -82,7 +82,52 @@ function tabelalariYaz() {
   dd.textContent = a("dilButon");
   dd.setAttribute("aria-label", a("dilButonAciklama"));
   dd.title = a("dilButonAciklama");
+  temaEtiketGuncelle();
 }
+
+// ---------- TEMA DEĞİŞTİRİCİ (Ay-Yıldız · Lacivert · Siyah) ----------
+const TEMALAR = ["ayyildiz", "lacivert", "siyah"];
+const TEMA_RENK = { ayyildiz: "#0a1930", lacivert: "#081224", siyah: "#07080b" };
+let aktifTema = document.documentElement.dataset.tema || "ayyildiz";
+if (!TEMALAR.includes(aktifTema)) aktifTema = "ayyildiz";
+
+function temaEtiketGuncelle() {
+  const dugme = document.getElementById("tema-dugme");
+  const adEl = document.getElementById("tema-ad");
+  if (!dugme || !adEl) return;
+  adEl.textContent = a("tema_" + aktifTema);
+  dugme.setAttribute("aria-label", a("temaAciklama"));
+  dugme.title = a("temaAciklama");
+}
+function temaUygula(yeniTema, kaydet) {
+  if (!TEMALAR.includes(yeniTema)) yeniTema = "ayyildiz";
+  aktifTema = yeniTema;
+  document.documentElement.dataset.tema = aktifTema;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", TEMA_RENK[aktifTema]);
+  if (kaydet) {
+    try { localStorage.setItem("tdp-tema", aktifTema); } catch (e) { /* yoksay */ }
+  }
+  temaEtiketGuncelle();
+}
+const temaDugmeEl = document.getElementById("tema-dugme");
+if (temaDugmeEl) {
+  temaDugmeEl.onclick = () => {
+    const sonraki = TEMALAR[(TEMALAR.indexOf(aktifTema) + 1) % TEMALAR.length];
+    temaUygula(sonraki, true);
+  };
+}
+
+// ---------- OKUMA İLERLEME ÇUBUĞU ----------
+function okumaCubuguGuncelle() {
+  const cubuk = document.getElementById("okuma-cubugu");
+  if (!cubuk) return;
+  const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  const oran = max > 40 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+  cubuk.style.transform = `scaleX(${oran.toFixed(4)})`;
+}
+window.addEventListener("scroll", okumaCubuguGuncelle, { passive: true });
+window.addEventListener("resize", okumaCubuguGuncelle, { passive: true });
 
 // ---------- SEKMELER (sayfalar arası geçiş) ----------
 // Adres çubuğundaki # işaretinden sonrasına bakarak hangi sekmenin açılacağına karar verir.
@@ -97,6 +142,7 @@ function sekmeGoster() {
   if (aktif) aktif.scrollIntoView({ block: "nearest", inline: "center" });
   if (ad === "sozluk") sozlukYukle();
   window.scrollTo({ top: 0, behavior: "instant" });
+  requestAnimationFrame(okumaCubuguGuncelle);
   // Aramadan gelindiyse: sekme açıldıktan sonra ilgili öğeye git
   if (bekleyenIs) { const is = bekleyenIs; bekleyenIs = null; is(); }
 }
@@ -118,6 +164,51 @@ function anaSayfa() {
   const mini = d => `<div class="mini"><small>${tarihYazisi(d)}</small><br><strong>${guvenli(t(d.baslik))}</strong></div>`;
   document.getElementById("ana-son").innerHTML = yeniden(DUYURULAR).slice(0, 3).map(mini).join("");
   document.getElementById("ana-dunya").innerHTML = yeniden(DUNYA).slice(0, 3).map(mini).join("");
+  gununKavramiCiz();
+}
+
+// ---------- GÜNÜN DİPLOMATİK KAVRAMI (Hero etkileşimli kartı) ----------
+let gunKavramIdx = null;
+let gunKavramAcik = false;
+function gunKavramBaslangicIdx() {
+  const simdi = new Date();
+  const tohum = simdi.getFullYear() * 10000 + (simdi.getMonth() + 1) * 100 + simdi.getDate();
+  return KARTLAR.length ? (tohum % KARTLAR.length) : 0;
+}
+function gununKavramiCiz() {
+  const kap = document.getElementById("gunun-kavrami");
+  if (!kap || typeof KARTLAR === "undefined" || !KARTLAR.length) return;
+  if (gunKavramIdx === null || gunKavramIdx >= KARTLAR.length) gunKavramIdx = gunKavramBaslangicIdx();
+  const k = KARTLAR[gunKavramIdx];
+  const karsiDil = dil === "tr" ? "en" : "tr";
+  kap.innerHTML = `
+    <div class="gun-kavram-ust">
+      <span class="gun-kavram-etiket">✦ ${a("gunKavramBaslik")}</span>
+      <button type="button" class="gun-kavram-yenile" id="gun-kavram-yenile" aria-label="${guvenli(a("gunKavramYenile"))}" title="${guvenli(a("gunKavramYenile"))}">↻</button>
+    </div>
+    <div class="gun-kavram-satir">
+      <strong class="gun-kavram-terim">${guvenli(t(k.on))}</strong>
+      <button type="button" class="gun-kavram-ac" id="gun-kavram-ac" aria-expanded="${gunKavramAcik}">${gunKavramAcik ? a("gunKavramKapat") : a("gunKavramAc")}</button>
+    </div>
+    <div class="gun-kavram-tanim" ${gunKavramAcik ? "" : "hidden"}>
+      <p>${guvenli(t(k.arka))}</p>
+      <div class="gun-kavram-alt">
+        <span class="gun-kavram-karsi">${a("karsiligi")}: <em>${guvenli(k.on[karsiDil])}</em></span>
+        <a href="#kartlar">${a("gunKavramTum")}</a>
+      </div>
+    </div>`;
+  const acBtn = document.getElementById("gun-kavram-ac");
+  if (acBtn) acBtn.onclick = () => { gunKavramAcik = !gunKavramAcik; gununKavramiCiz(); };
+  const yenileBtn = document.getElementById("gun-kavram-yenile");
+  if (yenileBtn) yenileBtn.onclick = () => {
+    if (KARTLAR.length > 1) {
+      let yeni = gunKavramIdx;
+      while (yeni === gunKavramIdx) yeni = Math.floor(Math.random() * KARTLAR.length);
+      gunKavramIdx = yeni;
+    }
+    gunKavramAcik = true;
+    gununKavramiCiz();
+  };
 }
 
 // ---------- TARİH ----------

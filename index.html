@@ -14,18 +14,32 @@
   <meta name="description" content="Türk Dış Politikası tarihi, güncel gelişmeler ve politika başlıkları; Dışişleri sınavlarına hazırlananlar için quiz, bilgi kartları ve mülakat soruları. Turkish foreign policy study guide in Turkish and English.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=26">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=28">
   <!-- UYGULAMA (PWA): telefona yüklenebilir sürüm için kimlik kartı ve simgeler -->
   <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#9b1c2c">
+  <meta name="theme-color" content="#0a1930">
   <link rel="icon" href="gorseller/ikon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="gorseller/ikon-apple.png">
   <meta name="apple-mobile-web-app-title" content="TDP Rehberi">
   <!-- Arama motorları siteyi listelemesin (yalnızca davetliler için) -->
   <meta name="robots" content="noindex, nofollow">
+  <!-- TEMA: sayfa boyanmadan önce kayıtlı temayı uygula (parlama olmasın) -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("tdp-tema"); } catch (e) {}
+      if (t !== "ayyildiz" && t !== "lacivert" && t !== "siyah") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "lacivert" : "ayyildiz";
+      }
+      document.documentElement.dataset.tema = t;
+      var renk = t === "siyah" ? "#07080b" : (t === "lacivert" ? "#081224" : "#0a1930");
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute("content", renk);
+    })();
+  </script>
   <!-- SAHTE KAPI: erişim listesi doluysa ve bu tarayıcı daha önce giriş yapmadıysa içeriği gizle -->
-  <script src="veri/erisim.js?v=5"></script>
+  <script src="veri/erisim.js?v=6"></script>
   <script>
     (function () {
       var kayitli = null;
@@ -96,6 +110,11 @@
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           <span data-t="araDugme"></span>
         </button>
+        <!-- TEMA BUTONU: Ay-Yıldız · Lacivert · Siyah -->
+        <button id="tema-dugme" class="tema-dugme" type="button">
+          <span class="tema-nokta" aria-hidden="true"></span>
+          <span id="tema-ad">Ay-Yıldız</span>
+        </button>
         <!-- DİL BUTONU: Türkçe ↔ İngilizce -->
         <button id="dil-dugme" class="dil-dugme" type="button"></button>
       </div>
@@ -117,14 +136,16 @@
       <a href="#arsiv" data-sekme="arsiv" data-t="menuArsiv"></a>
       <a href="#sinav" data-sekme="sinav" data-t="menuSinav"></a>
     </nav>
+    <div class="okuma-cubugu" id="okuma-cubugu" aria-hidden="true"></div>
   </header>
 
   <main class="kap">
 
     <!-- ANA SAYFA -->
     <section id="ana" class="sekme">
-      <!-- KARŞILAMA (hero): solda metin, sağda 1930'lardan bir dergi kapağı -->
+      <!-- KARŞILAMA (hero): diplomatik atlas sahnesi + dergi kapağı + günün kavramı -->
       <div class="hero">
+        <img class="hero-harita" src="gorseller/atlas-kure.svg" width="960" height="540" alt="" aria-hidden="true">
         <div class="gunes" aria-hidden="true"></div>
         <div class="hero-metin">
           <p class="ust-etiket" data-t="anaUstEtiket"></p>
@@ -134,6 +155,7 @@
             <a class="dugme" href="#tarih" data-t="heroDugme1"></a>
             <a class="dugme ikincil" href="#quiz" data-t="heroDugme2"></a>
           </div>
+          <div class="gun-kavram" id="gunun-kavrami"></div>
         </div>
         <figure class="cerceve hero-gorsel">
           <img src="gorseller/turquie-kamaliste-afis.webp" width="702" height="956" data-alt="altAfis" alt="">
@@ -164,8 +186,12 @@
           <span class="kapi-metin"><b data-t="menuGuncel"></b><small data-t="kapiGuncel"></small></span>
         </a>
         <a class="kapi" href="#dunya">
-          <span class="kapi-gorsel kureli"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#kure"/></svg></span>
+          <span class="kapi-gorsel vektorlu"><img src="gorseller/dunya-ag.svg" width="960" height="400" loading="lazy" data-alt="altDunya" alt=""></span>
           <span class="kapi-metin"><b data-t="menuDunya"></b><small data-t="kapiDunya"></small></span>
+        </a>
+        <a class="kapi" href="#karar">
+          <span class="kapi-gorsel vektorlu"><img src="gorseller/karar-sahne.svg" width="960" height="400" loading="lazy" data-alt="altKarar" alt=""></span>
+          <span class="kapi-metin"><b data-t="menuKarar"></b><small data-t="kapiKarar"></small></span>
         </a>
       </div>
       <div class="iki-sutun">
@@ -206,9 +232,14 @@
 
     <!-- KARAR ANI: kriz simülasyonu (veri/atolye.js) -->
     <section id="karar" class="sekme" hidden>
-      <p class="ust-etiket" data-t="kararUst"></p>
-      <h1 data-t="kararBaslik"></h1>
-      <p class="giris" data-t="kararGiris"></p>
+      <header class="bant bant-karar">
+        <img class="bant-gorsel" src="gorseller/karar-sahne.svg" width="960" height="400" data-alt="altKarar" alt="">
+        <div class="bant-metin">
+          <p class="ust-etiket" data-t="kararUst"></p>
+          <h1 data-t="kararBaslik"></h1>
+          <p data-t="kararGiris"></p>
+        </div>
+      </header>
       <div id="karar-kutu"></div>
     </section>
 
@@ -260,8 +291,8 @@
 
     <!-- DÜNYA GÜNDEMİ (yeni sekme) -->
     <section id="dunya" class="sekme" hidden>
-      <header class="bant bant-kure">
-        <svg class="bant-svg" viewBox="0 0 200 200" aria-hidden="true"><use href="#kure"/></svg>
+      <header class="bant bant-dunya">
+        <img class="bant-gorsel" src="gorseller/dunya-ag.svg" width="960" height="400" data-alt="altDunya" alt="">
         <div class="bant-metin">
           <p class="ust-etiket" data-t="dunyaUst"></p>
           <h1 data-t="dunyaBaslik"></h1>
@@ -390,7 +421,7 @@
   </footer>
 
   <!-- ÖNCE VERİLER, SONRA UYGULAMA (sıra önemli!) -->
-  <script src="veri/arayuz.js?v=6"></script></script></script></script>
+  <script src="veri/arayuz.js?v=8"></script>
   <script src="veri/tarih.js"></script>
   <script src="veri/politikalar.js"></script>
   <script src="veri/duyurular.js"></script>
@@ -408,7 +439,7 @@
   <script src="veri/atolye.js?v=3"></script>
   <script src="veri/otomatik.js"></script>
   <script src="veri/bildirim.js"></script>
-  <script src="app.js?v=27"></script></script>
+  <script src="app.js?v=29"></script>
   <script src="atolye_ui.js?v=1"></script>
 </body>
 </html>

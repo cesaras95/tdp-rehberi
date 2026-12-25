@@ -17,11 +17,11 @@ const ARAYUZ = {
     anaBaslik: "Türk dış politikasını <em>dönemleriyle, tutumlarıyla ve bugünüyle</em> tek yerde çalış.",
     anaGiris: "Her başlıkta Türkiye'nin <span class=\"etiket resmi\">Resmî tutum</span> özeti ile <span class=\"etiket analiz\">Analiz</span> ayrı gösterilir. Böylece sınavda hangisini yazdığını her zaman bilirsin.",
     heroDugme1: "Tarihten başla", heroDugme2: "Kendini sına",
-    kapiTarih: "1919'dan bugüne 12 dönem", kapiGuncel: "Resmî açıklamalar ve sınav notları", kapiDunya: "Küresel gelişmeler ve Türkiye bağlantısı",
+    kapiTarih: "1919'dan bugüne 12 dönem", kapiGuncel: "Resmî açıklamalar ve sınav notları", kapiDunya: "Küresel gelişmeler ve Türkiye bağlantısı", kapiKarar: "Kritik krizlerde karar verici ol",
     tarihUst: "1919 – 2026", guncelUst: "Türk dış politikası", dunyaUst: "Uluslararası ilişkiler",
     altAfis: "La Turquie Kamâliste dergisinin kapağı: fabrika bacalarının önünde kollarını açmış bir insan silueti", capAfis: "La Turquie Kemaliste dergisi kapağı (1934–1948). Yeni Cumhuriyet'i dünyaya tanıtmak için Fransızca yayımlanan propaganda dergisi.",
     altBust: "La Turquie Kemaliste dergisinin kapağı: mermer zemin üzerinde Atatürk büstü", capBust: "Kapak: La Turquie Kemaliste dergisi, Atatürk büstü. Dergi, Matbuat Umum Müdürlüğü tarafından 1934–1948 arasında yayımlandı.",
-    altBayrak: "Türk bayrağı", altKunye: "Görseller: La Turquie Kemaliste dergisi kapakları (1934–1948), Türk bayrağı ve 1930'lardan bir tak fotoğrafı. Küre çizimi bu site için hazırlanmıştır.",
+    altBayrak: "Türk bayrağı", altDunya: "Dünya küresi ve diplomatik ağ çizimi", altKarar: "Art Deco diplomatik salon sütunları ve pusula çizimi", altKunye: "Görseller: La Turquie Kemaliste dergisi kapakları (1934–1948), Türk bayrağı, 1930'lardan bir tak fotoğrafı ve bu site için hazırlanan diplomatik atlas çizimleri.",
     anaSonTr: "Türkiye gündemi", anaSonDunya: "Dünya gündemi", tumunuGor: "Tümünü gör →",
     ozetDonem: "dönem", ozetOlay: "olay", ozetPolitika: "politika başlığı", ozetQuiz: "quiz sorusu", ozetKart: "bilgi kartı", ozetMulakat: "mülakat sorusu", ozetArsiv: "çıkmış soru", ozetDunya: "dünya haberi",
     tarihBaslik: "Tarih", tarihGiris: "1919'dan bugüne dönemler. Bir döneme tıklayarak olayları aç.",
@@ -81,11 +81,11 @@ const ARAYUZ = {
     anaBaslik: "Study Turkish foreign policy <em>by period, by position and as it stands today</em> in one place.",
     anaGiris: "Every topic shows Türkiye's <span class=\"etiket resmi\">Official position</span> separately from <span class=\"etiket analiz\">Analysis</span>, so you always know which one you are writing in the exam.",
     heroDugme1: "Start with history", heroDugme2: "Test yourself",
-    kapiTarih: "12 periods from 1919 to today", kapiGuncel: "Official statements and exam notes", kapiDunya: "Global developments and the link to Türkiye",
+    kapiTarih: "12 periods from 1919 to today", kapiGuncel: "Official statements and exam notes", kapiDunya: "Global developments and the link to Türkiye", kapiKarar: "Step into crisis decision-making",
     tarihUst: "1919 – 2026", guncelUst: "Turkish foreign policy", dunyaUst: "International relations",
     altAfis: "Cover of La Turquie Kamâliste: a human silhouette with outstretched arms before factory chimneys", capAfis: "Cover of La Turquie Kemaliste (1934–1948), a French-language propaganda magazine introducing the new Republic to the world.",
     altBust: "Cover of La Turquie Kemaliste: a bust of Atatürk against a marble background", capBust: "Cover: La Turquie Kemaliste, bust of Atatürk. The magazine was published by the Directorate General of Press between 1934 and 1948.",
-    altBayrak: "Flag of Türkiye", altKunye: "Images: covers of La Turquie Kemaliste (1934–1948), the flag of Türkiye and a 1930s photograph of a ceremonial arch. The globe drawing was made for this site.",
+    altBayrak: "Flag of Türkiye", altDunya: "Illuminated globe and diplomatic network illustration", altKarar: "Art Deco chancellery colonnade and astrolabe illustration", altKunye: "Images: covers of La Turquie Kemaliste (1934–1948), the flag of Türkiye, a 1930s photograph of a ceremonial arch, and diplomatic atlas illustrations made for this site.",
     anaSonTr: "Türkiye agenda", anaSonDunya: "World agenda", tumunuGor: "See all →",
     ozetDonem: "periods", ozetOlay: "events", ozetPolitika: "policy topics", ozetQuiz: "quiz questions", ozetKart: "flashcards", ozetMulakat: "interview questions", ozetArsiv: "past exam questions", ozetDunya: "world news items",
     tarihBaslik: "History", tarihGiris: "Periods from 1919 to today. Click a period to see its events.",
@@ -469,4 +469,30 @@ Object.assign(ARAYUZ.en, {
   geminiHataAg: "Could not reach the Gemini API. Check your internet connection.",
   geminiHataGenel: "Could not get Gemini assessment",
   geminiUyari: "The AI's score is an opinion; remember to verify dates, figures and official positions against sources."
+});
+
+// ---------- TEMA VE GÜNÜN KAVRAMI ----------
+Object.assign(ARAYUZ.tr, {
+  temaDugme: "Tema",
+  tema_ayyildiz: "Ay-Yıldız",
+  tema_lacivert: "Lacivert",
+  tema_siyah: "Siyah",
+  temaAciklama: "Temayı değiştir (Ay-Yıldız · Lacivert · Siyah)",
+  gunKavramBaslik: "Günün Diplomatik Kavramı",
+  gunKavramAc: "Tanımı gör ▾",
+  gunKavramKapat: "Gizle ▴",
+  gunKavramYenile: "Başka bir kavram göster",
+  gunKavramTum: "Tüm kartlar →"
+});
+Object.assign(ARAYUZ.en, {
+  temaDugme: "Theme",
+  tema_ayyildiz: "Crescent-Star",
+  tema_lacivert: "Navy",
+  tema_siyah: "Black",
+  temaAciklama: "Switch theme (Crescent-Star · Navy · Black)",
+  gunKavramBaslik: "Concept of the Day",
+  gunKavramAc: "Reveal definition ▾",
+  gunKavramKapat: "Hide ▴",
+  gunKavramYenile: "Show another concept",
+  gunKavramTum: "All flashcards →"
 });

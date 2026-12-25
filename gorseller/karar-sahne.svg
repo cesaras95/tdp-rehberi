@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" fill="none">
+  <defs>
+    <linearGradient id="k-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05070c"/>
+      <stop offset="52%" stop-color="#0c1b36"/>
+      <stop offset="100%" stop-color="#19101a"/>
+    </linearGradient>
+    <radialGradient id="k-glow" cx="76%" cy="48%" r="46%">
+      <stop offset="0%" stop-color="#e30a17" stop-opacity="0.34"/>
+      <stop offset="56%" stop-color="#17386b" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#05070c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="k-col" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="400" fill="url(#k-bg)"/>
+  <rect width="960" height="400" fill="url(#k-glow)"/>
+
+  <!-- Chancellery colonnade silhouettes -->
+  <g fill="url(#k-col)" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1">
+    <rect x="520" y="36" width="38" height="364" rx="2"/>
+    <rect x="590" y="24" width="44" height="376" rx="2"/>
+    <rect x="826" y="24" width="44" height="376" rx="2"/>
+    <rect x="898" y="36" width="38" height="364" rx="2"/>
+  </g>
+
+  <!-- Central Art-Deco decision compass & crossroads emblem -->
+  <g transform="translate(730 198)">
+    <circle r="128" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="4 6"/>
+    <circle r="96" stroke="#ffffff" stroke-opacity="0.62" stroke-width="1.6"/>
+    <circle r="64" stroke="#e30a17" stroke-opacity="0.88" stroke-width="1.8"/>
+
+    <!-- Crossroads vectors (3 decision paths) -->
+    <line x1="0" y1="0" x2="-92" y2="-62" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <line x1="0" y1="0" x2="102" y2="-44" stroke="#e30a17" stroke-width="2.2"/>
+    <line x1="0" y1="0" x2="66" y2="88" stroke="#ffffff" stroke-opacity="0.52" stroke-width="1.5" stroke-dasharray="4 5"/>
+
+    <!-- Compass star -->
+    <polygon points="0,-46 10,-10 46,0 10,10 0,46 -10,10 -46,0 -10,-10" fill="#0b1931" stroke="#ffffff" stroke-width="1.5"/>
+    <polygon points="0,-24 5,-5 24,0 5,5 0,24 -5,5 -24,0 -5,-5" fill="#e30a17"/>
+    <circle r="4.5" fill="#ffffff"/>
+
+    <!-- Decision nodes -->
+    <circle cx="-92" cy="-62" r="4.5" fill="#ffffff"/>
+    <circle cx="102" cy="-44" r="6" fill="#e30a17"/>
+    <circle cx="102" cy="-44" r="12" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.2"/>
+    <circle cx="66" cy="88" r="4.5" fill="#ffffff"/>
+  </g>
+
+  <!-- Subtle crisp top/bottom framing rule -->
+  <line x1="40" y1="42" x2="460" y2="42" stroke="#e30a17" stroke-opacity="0.55" stroke-width="1.5"/>
+  <line x1="40" y1="358" x2="460" y2="358" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1"/>
+</svg>

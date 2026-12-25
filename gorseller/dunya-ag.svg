@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" fill="none">
+  <defs>
+    <linearGradient id="d-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060a12"/>
+      <stop offset="52%" stop-color="#0b1d3a"/>
+      <stop offset="100%" stop-color="#142d57"/>
+    </linearGradient>
+    <radialGradient id="d-halo" cx="76%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#e30a17" stop-opacity="0.34"/>
+      <stop offset="48%" stop-color="#1c4582" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#060a12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="d-arc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#e30a17" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.9"/>
+    </linearGradient>
+    <pattern id="d-dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.1"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="400" fill="url(#d-bg)"/>
+  <rect width="960" height="400" fill="url(#d-dots)"/>
+  <rect width="960" height="400" fill="url(#d-halo)"/>
+
+  <!-- Globe right-aligned -->
+  <g transform="translate(740 202)">
+    <circle r="158" fill="#09162b" fill-opacity="0.82" stroke="#ffffff" stroke-opacity="0.58" stroke-width="1.6"/>
+    <circle r="176" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="4 7"/>
+    <ellipse rx="52" ry="158" stroke="#ffffff" stroke-opacity="0.36" stroke-width="1.1"/>
+    <ellipse rx="108" ry="158" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1"/>
+    <line x1="0" y1="-158" x2="0" y2="158" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="-158" y1="0" x2="158" y2="0" stroke="#ffffff" stroke-opacity="0.34" stroke-width="1.1"/>
+    <path d="M-136 -78 Q0 -48 136 -78 M-136 78 Q0 48 136 78" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1"/>
+
+    <!-- Diplomatic geodesics -->
+    <path d="M-142 54 Q-16 -102 128 -68" stroke="url(#d-arc)" stroke-width="2.2" stroke-dasharray="5 6" stroke-linecap="round"/>
+    <path d="M-84 134 Q42 52 146 -12" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.5" stroke-dasharray="3 6" stroke-linecap="round"/>
+    <path d="M-126 -62 Q-12 24 98 118" stroke="#e30a17" stroke-opacity="0.85" stroke-width="1.8" stroke-dasharray="4 6" stroke-linecap="round"/>
+
+    <!-- Capital hubs -->
+    <circle cx="-12" cy="-18" r="18" fill="#e30a17" fill-opacity="0.26"/>
+    <circle cx="-12" cy="-18" r="6" fill="#e30a17"/>
+    <circle cx="-12" cy="-18" r="2.2" fill="#ffffff"/>
+    <circle cx="-142" cy="54" r="4" fill="#ffffff"/>
+    <circle cx="128" cy="-68" r="4" fill="#e30a17"/>
+    <circle cx="146" cy="-12" r="3.5" fill="#ffffff"/>
+    <circle cx="98" cy="118" r="3.5" fill="#e30a17"/>
+    <circle cx="-126" cy="-62" r="3.5" fill="#ffffff"/>
+  </g>
+
+  <!-- Sweeping lines to left title zone -->
+  <path d="M 60 320 Q 340 280 598 256" stroke="#e30a17" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="4 8"/>
+  <path d="M 120 76 Q 380 42 614 140" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.1" stroke-dasharray="3 7"/>
+</svg>
