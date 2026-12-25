@@ -803,6 +803,8 @@ body.panel-acik { overflow: hidden; }
 .gemini-ayar h4 { font-family: var(--baslik-font); margin: 0 0 8px; font-size: 1rem; }
 .gemini-ayar-satir { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
 .gemini-ayar-satir input { flex: 1 1 240px; font: inherit; font-size: .92rem; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--cizgi); background: var(--yuzey); color: var(--metin); }
+.gemini-model-satir { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; font-size: .92rem; font-weight: 600; }
+.gemini-model-satir select { flex: 1 1 260px; font: inherit; font-weight: 400; font-size: .9rem; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--cizgi); background: var(--yuzey); color: var(--metin); }
 .gemini-ayar-mesaj { margin: 0 0 8px; font-size: .9rem; font-weight: 600; color: var(--dogru); }
 .gemini-ayar-mesaj.hata { color: var(--yanlis); }
 .gemini-sonuc { margin-top: 14px; padding: 16px 18px; border: 1px solid var(--cizgi); border-left: 4px solid var(--resmi); border-radius: 12px; background: var(--yuzey); }

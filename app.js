@@ -1334,13 +1334,30 @@ const istemDugme = id => `<div class="istem-satir"><button class="dugme ikincil"
 // ---------- GEMINI API DEĞERLENDİRME (YAZILI PRATİK, BYOK) ----------
 // Kullanıcı kendi Google AI Studio anahtarını bu tarayıcıda (localStorage) saklar.
 // İstek doğrudan Gemini Interactions API (v1) uç noktasına gider; store: false ile sunucuda tutulmaz.
-const GEMINI_MODEL = "gemini-4-neon";
+const GEMINI_MODELLER = [
+  { id: "gemini-helium", adAnahtar: "geminiModelHelium" },
+  { id: "gemini-4-hydrogen", adAnahtar: "geminiModelHydrogen" },
+  { id: "gemini-4-neon", adAnahtar: "geminiModelNeon" }
+];
+const GEMINI_VARSAYILAN_MODEL = "gemini-helium";
 const GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1/interactions";
 const GEMINI_ANAHTAR_DEPO = "tdp-gemini-anahtar";
+const GEMINI_MODEL_DEPO = "tdp-gemini-model";
 
 function geminiAnahtarOku() { try { return (localStorage.getItem(GEMINI_ANAHTAR_DEPO) || "").trim(); } catch (e) { return ""; } }
 function geminiAnahtarYaz(v) { try { localStorage.setItem(GEMINI_ANAHTAR_DEPO, v.trim()); } catch (e) { /* yoksay */ } }
 function geminiAnahtarSil() { try { localStorage.removeItem(GEMINI_ANAHTAR_DEPO); } catch (e) { /* yoksay */ } }
+function geminiModelOku() {
+  try {
+    const m = (localStorage.getItem(GEMINI_MODEL_DEPO) || "").trim();
+    if (GEMINI_MODELLER.some(x => x.id === m)) return m;
+  } catch (e) { /* yoksay */ }
+  return GEMINI_VARSAYILAN_MODEL;
+}
+function geminiModelYaz(m) {
+  if (!GEMINI_MODELLER.some(x => x.id === m)) return;
+  try { localStorage.setItem(GEMINI_MODEL_DEPO, m); } catch (e) { /* yoksay */ }
+}
 const geminiSonucAnahtar = () => "tdp-gemini-sonuc-" + taslakAnahtar();
 function geminiSonucOku() { try { return localStorage.getItem(geminiSonucAnahtar()) || ""; } catch (e) { return ""; } }
 function geminiSonucYaz(v) { try { localStorage.setItem(geminiSonucAnahtar(), v); } catch (e) { /* yoksay */ } }
@@ -1407,6 +1424,7 @@ function geminiAdimMetni(etkilesim) {
 async function geminiDegerlendir(istem, { onMetin, signal }) {
   const anahtar = geminiAnahtarOku();
   if (!anahtar) throw new Error(a("geminiAnahtarBos"));
+  const model = geminiModelOku();
   let cevap;
   try {
     cevap = await fetch(GEMINI_ENDPOINT, {
@@ -1417,7 +1435,7 @@ async function geminiDegerlendir(istem, { onMetin, signal }) {
         "Accept": "text/event-stream"
       },
       body: JSON.stringify({
-        model: GEMINI_MODEL,
+        model,
         input: istem,
         store: false,
         stream: true
@@ -1429,14 +1447,15 @@ async function geminiDegerlendir(istem, { onMetin, signal }) {
     throw new Error(a("geminiHataAg"));
   }
   if (!cevap.ok) {
-    if (cevap.status === 401 || cevap.status === 403) throw new Error(a("geminiHataYetki"));
-    if (cevap.status === 429) throw new Error(a("geminiHataKota"));
     let detay = "";
     try {
       const veri = await cevap.json();
-      detay = (veri && veri.error && veri.error.message) ? `: ${veri.error.message}` : "";
+      detay = (veri && veri.error && veri.error.message) ? String(veri.error.message).trim() : "";
     } catch (e) { /* yoksay */ }
-    throw new Error(`${a("geminiHataGenel")} (${cevap.status})${detay}`);
+    const ek = detay ? ` (${detay.slice(0, 220)})` : "";
+    if (cevap.status === 401 || cevap.status === 403) throw new Error(a("geminiHataYetki") + ek);
+    if (cevap.status === 429) throw new Error(a("geminiHataKota") + ek);
+    throw new Error(`${a("geminiHataGenel")} (${cevap.status})${detay ? ": " + detay.slice(0, 220) : ""}`);
   }
   const tur = cevap.headers.get("content-type") || "";
   if (!tur.includes("text/event-stream") || !cevap.body) {
@@ -1505,6 +1524,7 @@ function geminiCubukHtml(kopyalaId) {
 function geminiAyarHtml() {
   if (!yazili.geminiAyarAcik) return "";
   const kayitli = geminiAnahtarOku();
+  const seciliModel = geminiModelOku();
   const mesaj = yazili.geminiAyarMesaj
     ? `<p class="gemini-ayar-mesaj ${yazili.geminiAyarHata ? "hata" : ""}">${guvenli(yazili.geminiAyarMesaj)}</p>` : "";
   return `
@@ -1515,6 +1535,9 @@ function geminiAyarHtml() {
         <button class="dugme kucuk" id="gemini-anahtar-kaydet" type="button">${a("geminiKaydet")}</button>
         ${kayitli ? `<button class="dugme ikincil kucuk" id="gemini-anahtar-sil" type="button">${a("geminiSil")}</button>` : ""}
       </div>
+      <label class="gemini-model-satir"><span>${a("geminiModelEtiket")}:</span>
+        <select id="gemini-model-sec">${GEMINI_MODELLER.map(m => `<option value="${m.id}" ${m.id === seciliModel ? "selected" : ""}>${guvenli(a(m.adAnahtar))}</option>`).join("")}</select>
+      </label>
       ${mesaj}
       <p><a class="kaynak" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">${a("geminiAnahtarAl")} ↗</a></p>
       <p class="kunye">${a("geminiGizlilik")}</p>
@@ -1523,6 +1546,7 @@ function geminiAyarHtml() {
 
 function geminiSonucHtml() {
   const kayitli = geminiSonucOku();
+  const model = geminiModelOku();
   if (!kayitli && !yazili.geminiYukleniyor && !yazili.geminiHata) return `<div class="gemini-sonuc" id="gemini-sonuc" hidden></div>`;
   const araclar = yazili.geminiYukleniyor
     ? `<button class="dugme ikincil kucuk" id="gemini-durdur" type="button">${a("geminiDurdur")}</button>`
@@ -1530,10 +1554,10 @@ function geminiSonucHtml() {
   return `
     <div class="gemini-sonuc" id="gemini-sonuc" aria-live="polite">
       <div class="gemini-sonuc-ust">
-        <h3>✦ ${a("geminiBaslik")} <span class="gemini-model-etiket">${GEMINI_MODEL}</span></h3>
+        <h3>✦ ${a("geminiBaslik")} <span class="gemini-model-etiket">${guvenli(model)}</span></h3>
         <div class="gemini-sonuc-arac">${araclar}</div>
       </div>
-      ${yazili.geminiYukleniyor ? `<p class="gemini-durum" id="gemini-durum">${a("geminiCalisiyor")}</p>` : ""}
+      ${yazili.geminiYukleniyor ? `<p class="gemini-durum" id="gemini-durum">${guvenli(a("geminiCalisiyor").replace("{model}", model))}</p>` : ""}
       ${yazili.geminiHata ? `<p class="gemini-hata" role="alert">${guvenli(yazili.geminiHata)}</p>` : ""}
       <div class="gemini-metin" id="gemini-metin">${kayitli ? markdownGuvenliHtml(kayitli) : ""}</div>
       ${kayitli ? `<p class="kunye">${a("geminiUyari")}</p>` : ""}
@@ -1748,6 +1772,7 @@ document.getElementById("yazili").addEventListener("change", e => {
   if (e.target.id === "komp-sec" && e.target.value !== "ozel") { geminiDurdur(); yazili.geminiHata = ""; yazili.komp = Number(e.target.value); yazili.ozel = null; yazili.ipucu = false; yaziliCiz(); }
   if (e.target.id === "cev-sec") { geminiDurdur(); yazili.geminiHata = ""; yazili.cev = Number(e.target.value); yazili.kontrol = false; yaziliCiz(); }
   if (e.target.id === "yazi-sure") { yazili.sureDk = Number(e.target.value); yaziSaatDurdur(); yazili.kalan = 0; yaziliCiz(); }
+  if (e.target.id === "gemini-model-sec") { geminiModelYaz(e.target.value); yazili.geminiHata = ""; yaziliCiz(); }
 });
 document.getElementById("yazili").addEventListener("keydown", e => {
   if (e.key === "Enter" && e.target.id === "gemini-anahtar-girdi") {
